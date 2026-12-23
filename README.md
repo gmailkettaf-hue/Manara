@@ -35,7 +35,7 @@ Manara is designed to be operated by an AI coding agent. Before doing any work, 
 
 The AI must trace each requirement to authoritative documents, implementation files, and tests. It must label claims VERIFIED / SPECIFIED / INFERRED / UNKNOWN / BLOCKED, and it must never invent missing product behavior.
 
-**Current status:** the AI constitution, project map, protocol, preliminary source inventory, and external-dependency register have been added. The pinned source payload is stored locally (270/270 source paths; one load-test script is sanitized to remove its hard-coded test credential). Run `node scripts/verify-archive.mjs --write` to verify included files and generate the SHA-256 manifest. Package installation still requires a registry or local cache.
+**Current status:** the AI constitution, project map, protocol, preliminary source inventory, and external-dependency register have been added. The pinned source payload is stored locally (270/270 source paths; one load-test script is sanitized to remove its hard-coded test credential). Run `node scripts/verify-archive.mjs --write` to verify included files and generate the SHA-256 manifest. Package installation still requires a registry or local cache. The clean-room restore, typecheck, lint, architecture validation, 115 tests, and all application/backend dry-run builds have passed in GitHub Actions.
 
 ## What is preserved here
 

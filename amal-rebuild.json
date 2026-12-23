@@ -106,7 +106,9 @@
     "deploymentAllowed": false,
     "productionDataIncluded": false,
     "secretsIncluded": false,
-    "sourceMode": "LOCAL_ARCHIVE_ONLY"
+    "sourceMode": "LOCAL_ARCHIVE_ONLY",
+    "lastVerifiedCommit": "9eb2b6e070e6448203d5f000091c162780173688",
+    "localVerificationStatus": "PASS"
   },
   "authoritativeDocuments": [
     "CONSTITUTION.md",
@@ -137,6 +139,6 @@
     "protocol": "AI/RECONSTRUCTION-PROTOCOL.md",
     "sourceInventory": "SOURCE-INVENTORY.json",
     "externalDependencies": "KNOWN-EXTERNAL-DEPENDENCIES.md",
-    "currentStatus": "LOCAL_ARCHIVE_COMPLETE_WITH_SANITIZED_LOADTEST"
+    "currentStatus": "CLEAN_ROOM_REBUILD_AND_LOCAL_CHECKS_PASSED"
   }
 }
