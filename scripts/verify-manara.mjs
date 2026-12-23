@@ -40,6 +40,16 @@ for (const path of required) {
   else fail(`required artifact missing: ${path}`);
 }
 
+const mirrored = manifest?.source?.mirroredDocuments;
+if (!Array.isArray(mirrored) || mirrored.length < 18) {
+  fail("source.mirroredDocuments must index all mirrored authoritative documents");
+} else {
+  for (const path of mirrored) {
+    if (existsSync(resolve(root, path))) pass(`mirrored source exists: ${path}`);
+    else fail(`mirrored source missing: ${path}`);
+  }
+}
+
 const constitution = readFileSync(resolve(root, "source/CONSTITUTION.md"), "utf8");
 if (!constitution.includes(manifest.source.constitutionVersion))
   fail("mirrored Constitution does not contain the pinned version");
