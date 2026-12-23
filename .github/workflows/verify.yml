@@ -18,6 +18,12 @@ jobs:
         run: node scripts/verify-manara.mjs
       - name: Verify local AMAL archive and generate SHA-256 manifest
         run: node scripts/verify-archive.mjs --write
+      - name: Check local reconstruction script syntax
+        run: bash -n scripts/rebuild-amal.sh
+      - name: Clean-room restore from Manara without AMAL repository access
+        run: MANARA_SKIP_INSTALL=1 MANARA_RUN_CHECKS=0 bash scripts/rebuild-amal.sh "$RUNNER_TEMP/amal-restored"
+      - name: Confirm restored source payload
+        run: test -f "$RUNNER_TEMP/amal-restored/CONSTITUTION.md" && test -f "$RUNNER_TEMP/amal-restored/apps/backend/src/index.ts" && test -f "$RUNNER_TEMP/amal-restored/pnpm-lock.yaml"
       - name: Preserve generated SHA-256 manifest
         uses: actions/upload-artifact@v4
         with:
@@ -25,5 +31,3 @@ jobs:
           path: archive/metadata/SHA256SUMS.json
           if-no-files-found: error
           retention-days: 90
-      - name: Check local reconstruction script syntax
-        run: bash -n scripts/rebuild-amal.sh

@@ -6,12 +6,14 @@ SOURCE_SHA="$(node -e 'const m=require(process.argv[1]); process.stdout.write(m.
 SOURCE_DIR="${ROOT_DIR}/archive/amal-${SOURCE_SHA}"
 TARGET="${1:-${ROOT_DIR}/amal-source}"
 RUN_CHECKS="${MANARA_RUN_CHECKS:-1}"
+SKIP_INSTALL="${MANARA_SKIP_INSTALL:-0}"
 fail(){ printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 info(){ printf '\n==> %s\n' "$*"; }
 [[ -f "$MANIFEST" && -d "$SOURCE_DIR" ]] || fail "Manifest or local source archive is missing."
 [[ "$SOURCE_SHA" == "0dc16eacacf3854f5e76237546b9fa745376a027" ]] || fail "Unexpected pinned source commit."
 command -v node >/dev/null 2>&1 || fail "Node.js 22 is required."
-command -v corepack >/dev/null 2>&1 || fail "Corepack is required."
+if [[ "$SKIP_INSTALL" != "1" ]]; then command -v corepack >/dev/null 2>&1 || fail "Corepack is required."; fi
+[[ "$SKIP_INSTALL" != "1" || "$RUN_CHECKS" == "0" ]] || fail "MANARA_SKIP_INSTALL=1 requires MANARA_RUN_CHECKS=0."
 [[ "$(node -p 'process.versions.node.split(".")[0]')" == "22" ]] || fail "Expected Node.js 22."
 info "Verifying archived source and generating SHA-256 manifest"
 node "$ROOT_DIR/scripts/verify-archive.mjs" --write
@@ -25,11 +27,15 @@ mkdir -p "$TARGET"
 info "Restoring AMAL from Manara's local payload"
 cp -a "$SOURCE_DIR/." "$TARGET/"
 [[ -f "$TARGET/pnpm-lock.yaml" && -f "$TARGET/CONSTITUTION.md" && -f "$TARGET/package.json" ]] || fail "Restored source is incomplete."
-info "Activating pinned pnpm 9.15.0"
-corepack prepare pnpm@9.15.0 --activate
-[[ "$(corepack pnpm --version)" == "9.15.0" ]] || fail "Expected pnpm 9.15.0."
-info "Installing frozen dependencies"
-(cd "$TARGET" && corepack pnpm install --frozen-lockfile)
+if [[ "$SKIP_INSTALL" == "1" ]]; then
+  info "MANARA_SKIP_INSTALL=1; local source restoration verified, dependency installation skipped."
+else
+  info "Activating pinned pnpm 9.15.0"
+  corepack prepare pnpm@9.15.0 --activate
+  [[ "$(corepack pnpm --version)" == "9.15.0" ]] || fail "Expected pnpm 9.15.0."
+  info "Installing frozen dependencies"
+  (cd "$TARGET" && corepack pnpm install --frozen-lockfile)
+fi
 if [[ "$RUN_CHECKS" == "1" ]]; then
   info "Running local checks only; no deployment"
   (cd "$TARGET" && corepack pnpm typecheck && corepack pnpm lint && corepack pnpm validate:arch && corepack pnpm test && corepack pnpm build)
