@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "kit": {
+    "name": "Manara",
+    "purpose": "Reconstruct and verify AMAL from a pinned source snapshot",
+    "created": "2026-12-23"
+  },
+  "source": {
+    "repository": "https://github.com/gmailkettaf-hue/Amel.git",
+    "web": "https://github.com/gmailkettaf-hue/Amel",
+    "defaultBranchAtCapture": "main",
+    "commit": "0dc16eacacf3854f5e76237546b9fa745376a027",
+    "constitution": "CONSTITUTION.md",
+    "constitutionVersion": "6.15",
+    "snapshotDate": "2026-12-23"
+  },
+  "toolchain": {
+    "node": "22",
+    "pnpm": "9.15.0",
+    "packageManager": "corepack"
+  },
+  "architecture": {
+    "repositoryStyle": "pnpm monorepo",
+    "backendStyle": "Modular Monolith, DDD, vertical slices",
+    "backendRuntime": "Cloudflare Workers",
+    "database": "Cloudflare D1",
+    "api": "Hono + Zod",
+    "frontend": "React 18 + Vite + TypeScript",
+    "frontendApplications": [
+      "core",
+      "customer",
+      "artisan",
+      "reels",
+      "advertising",
+      "admin"
+    ],
+    "sharedPackages": [
+      "auth",
+      "errors",
+      "events",
+      "logging",
+      "schemas",
+      "ui"
+    ],
+    "implementedBackendModulesAtSnapshot": [
+      "accounts",
+      "admin",
+      "advertising",
+      "artisans",
+      "catalog",
+      "customers",
+      "messaging",
+      "notifications",
+      "quotes",
+      "reels",
+      "requests",
+      "reviews",
+      "services"
+    ],
+    "plannedButNotImplementedBackendModules": [
+      "jobs"
+    ],
+    "databaseMigrationsAtSnapshot": 18
+  },
+  "reconstruction": {
+    "targetDirectory": "amal-source",
+    "installCommand": "corepack pnpm install --frozen-lockfile",
+    "verificationCommands": [
+      "corepack pnpm typecheck",
+      "corepack pnpm lint",
+      "corepack pnpm validate:arch",
+      "corepack pnpm test",
+      "corepack pnpm build"
+    ],
+    "deploymentAllowed": false,
+    "productionDataIncluded": false,
+    "secretsIncluded": false
+  },
+  "authoritativeDocuments": [
+    "CONSTITUTION.md",
+    "docs/operations/START_HERE.md",
+    "docs/operations/PROJECT_STATE.md",
+    "docs/operations/AI_WORK_PROTOCOL.md",
+    "docs/operations/DECISION_LOG.md",
+    "docs/operations/SESSION_HANDOFF.md",
+    "docs/development.md",
+    "docs/frontend-development.md",
+    "docs/maintainability-hardening.md",
+    "docs/release-readiness.md",
+    "docs/decisions/ADR-001-password-hashing.md",
+    "docs/decisions/ADR-002-otp-provider.md",
+    "docs/decisions/ADR-003-outbox-consumer.md",
+    "docs/decisions/ADR-004-artisan-geo.md",
+    "docs/decisions/ADR-005-media-strategy.md",
+    "docs/decisions/ADR-006-d1-backup.md",
+    "docs/decisions/ADR-007-independent-frontend-applications.md",
+    "docs/decisions/ADR-009-pwa-silent-updates.md",
+    "docs/operations/deployment-and-recovery-runbook.md",
+    "docs/runbooks/d1-backup-and-restore.md"
+  ]
+}
