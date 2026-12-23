@@ -1,0 +1,67 @@
+name: AMAL Customer and Artisan Pages Deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amal-customer-artisan-production
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+  VITE_API_BASE_URL: https://amal-backend.wissal-algeria.workers.dev
+
+jobs:
+  customer:
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build Customer
+        run: pnpm --filter @amal/customer build
+      - name: Deploy Customer
+        run: pnpm --filter @amal/backend exec wrangler pages deploy ../../apps/customer/dist --project-name amal-customer --branch main
+      - name: Verify Customer
+        run: |
+          set -Eeuo pipefail
+          url="https://amal-customer.pages.dev/"
+          curl --fail --silent --show-error --retry 8 --retry-delay 3 --retry-all-errors "$url" -o "$RUNNER_TEMP/customer.html"
+          grep -q "أمال" "$RUNNER_TEMP/customer.html"
+
+  artisan:
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build Artisan
+        run: pnpm --filter @amal/artisan build
+      - name: Deploy Artisan
+        run: pnpm --filter @amal/backend exec wrangler pages deploy ../../apps/artisan/dist --project-name amal-artisan --branch main
+      - name: Verify Artisan
+        run: |
+          set -Eeuo pipefail
+          url="https://amal-artisan.pages.dev/"
+          curl --fail --silent --show-error --retry 8 --retry-delay 3 --retry-all-errors "$url" -o "$RUNNER_TEMP/artisan.html"
+          grep -q "أمال" "$RUNNER_TEMP/artisan.html"

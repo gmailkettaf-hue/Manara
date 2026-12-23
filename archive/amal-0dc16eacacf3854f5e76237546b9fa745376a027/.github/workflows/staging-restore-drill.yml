@@ -1,0 +1,141 @@
+name: AMAL Staging Backup Restore Drill
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["AMAL CI"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amal-d1-export-operations
+  cancel-in-progress: false
+
+jobs:
+  restore-drill:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      AMAL_BACKUP_ENCRYPTION_KEY: ${{ secrets.AMAL_BACKUP_ENCRYPTION_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Create a fresh encrypted staging backup
+        run: bash scripts/backup-d1-encrypted.sh staging amal-staging
+
+      - name: Upload the exact backup used by this restore drill
+        uses: actions/upload-artifact@v4
+        with:
+          name: amal-staging-restore-drill-backup-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/amal-d1-backups/*.sql.amal.enc
+            ${{ runner.temp }}/amal-d1-backups/*.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Verify and decrypt this run's encrypted backup
+        run: |
+          set -Eeuo pipefail
+          mkdir -p "$RUNNER_TEMP/amal-restore"
+          cp "$RUNNER_TEMP"/amal-d1-backups/*.sql.amal.enc "$RUNNER_TEMP/amal-restore/"
+          cp "$RUNNER_TEMP"/amal-d1-backups/*.sha256 "$RUNNER_TEMP/amal-restore/"
+          cd "$RUNNER_TEMP/amal-restore"
+          sha256sum -c ./*.sha256
+          BACKUP="$(find . -maxdepth 1 -name '*.sql.amal.enc' -print -quit)"
+          test -n "$BACKUP"
+          node "$GITHUB_WORKSPACE/scripts/d1-backup-crypto.mjs" decrypt "$BACKUP" "$RUNNER_TEMP/amal-restore/restore.sql"
+          test -s "$RUNNER_TEMP/amal-restore/restore.sql"
+          echo "RESTORE_SQL=$RUNNER_TEMP/amal-restore/restore.sql" >> "$GITHUB_ENV"
+
+      - name: Verify local SQLite integrity and foreign keys
+        run: |
+          set -Eeuo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y sqlite3
+          sqlite3 "$RUNNER_TEMP/amal-restore/local-check.sqlite" < "$RESTORE_SQL"
+          INTEGRITY="$(sqlite3 "$RUNNER_TEMP/amal-restore/local-check.sqlite" 'PRAGMA integrity_check;')"
+          test "$INTEGRITY" = "ok"
+          FK="$(sqlite3 "$RUNNER_TEMP/amal-restore/local-check.sqlite" 'PRAGMA foreign_key_check;')"
+          test -z "$FK"
+          echo "Local SQLite integrity_check=ok; foreign_key_check=empty."
+
+      - name: Restore into disposable EU D1 and verify
+        run: |
+          set -Eeuo pipefail
+          : "${CLOUDFLARE_API_TOKEN:?Missing Cloudflare API token}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing Cloudflare account ID}"
+          DB_NAME="amal-staging-restore-drill-${GITHUB_RUN_ID}"
+          RESPONSE="$(curl --fail --silent --show-error \
+            -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data "$(jq -nc --arg name "$DB_NAME" '{name:$name,jurisdiction:"eu"}')")"
+          DB_ID="$(jq -er '.result.uuid' <<< "$RESPONSE")"
+          cleanup() {
+            curl --silent --show-error -X DELETE \
+              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database/$DB_ID" \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" >/dev/null || true
+          }
+          trap cleanup EXIT
+
+          TMP_CONFIG="$RUNNER_TEMP/amal-restore/wrangler-restore.toml"
+          cat > "$TMP_CONFIG" <<EOF
+          name = "amal-staging-restore-drill"
+          compatibility_date = "2024-12-01"
+          [[d1_databases]]
+          binding = "DB"
+          database_name = "$DB_NAME"
+          database_id = "$DB_ID"
+          EOF
+
+          pnpm --filter @amal/backend exec wrangler d1 execute "$DB_NAME" --remote --config "$TMP_CONFIG" --file "$RESTORE_SQL"
+          pnpm --filter @amal/backend exec wrangler d1 execute "$DB_NAME" --remote --config "$TMP_CONFIG" --file ../../scripts/rebuild-catalog-search-fts.sql
+
+          TABLES="$(pnpm --filter @amal/backend exec wrangler d1 execute "$DB_NAME" --remote --config "$TMP_CONFIG" --json --command "SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")"
+          FTS="$(pnpm --filter @amal/backend exec wrangler d1 execute "$DB_NAME" --remote --config "$TMP_CONFIG" --json --command "SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name='catalog_search_fts'")"
+          echo "$TABLES"
+          echo "$FTS"
+          jq -e '.[0].results[0].n > 0' <<< "$TABLES" >/dev/null
+          jq -e '.[0].results[0].n == 1' <<< "$FTS" >/dev/null
+          echo "Disposable D1 restore, FTS rebuild and remote schema checks passed."
+          echo "The disposable database is deleted automatically."
+
+      - name: Report restore drill evidence
+        if: success()
+        run: |
+          {
+            echo "## AMAL staging restore drill passed"
+            echo "- Backup source: fresh export from amal-staging in this workflow run"
+            echo "- SHA-256 sidecar: verified"
+            echo "- AES-256-GCM authentication/decryption: passed"
+            echo "- Local SQLite integrity_check: ok"
+            echo "- Local foreign_key_check: no violations"
+            echo "- Disposable EU D1 import: passed"
+            echo "- Derived FTS5 rebuild and presence check: passed"
+            echo "- Disposable database: deleted by cleanup trap"
+            echo ""
+            echo "This workflow does not set any deployment verification variable."
+          } >> "$GITHUB_STEP_SUMMARY"

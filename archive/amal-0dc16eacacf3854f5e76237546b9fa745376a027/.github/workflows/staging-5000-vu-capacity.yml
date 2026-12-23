@@ -1,0 +1,52 @@
+name: AMAL Staging 5000 VU Capacity Ladder
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tests/load/amal-staging-5000-vu-capacity.js"
+      - ".github/workflows/staging-5000-vu-capacity.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amal-staging-5000-vu-capacity
+  cancel-in-progress: false
+
+jobs:
+  capacity-ladder:
+    name: Staging ingress ladder (500 to 5000 VUs, read-only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BASE_URL: https://amal-backend-staging.wissal-algeria.workers.dev
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify exact staging target
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          test "$BASE_URL" = "https://amal-backend-staging.wissal-algeria.workers.dev"
+          curl --fail --silent --show-error "$BASE_URL/health"
+          echo
+          curl --fail --silent --show-error "$BASE_URL/api/v1"
+          echo
+
+      - name: Set up k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run staged 5000-VU ingress test
+        run: k6 run --summary-export=amal-staging-5000-vu-summary.json tests/load/amal-staging-5000-vu-capacity.js
+
+      - name: Upload capacity summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amal-staging-5000-vu-capacity-${{ github.run_id }}
+          path: amal-staging-5000-vu-summary.json
+          if-no-files-found: ignore
+          retention-days: 30

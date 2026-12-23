@@ -1,0 +1,27 @@
+{
+  "name": "@amal/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "typecheck": "tsc -b",
+    "test": "vitest run --coverage --config vitest.config.ts",
+    "build": "wrangler deploy --dry-run --outdir=dist && wrangler deploy --dry-run --env staging --outdir=dist-staging && wrangler deploy --dry-run --env production --outdir=dist-production"
+  },
+  "dependencies": {
+    "@amal/errors": "workspace:*",
+    "@amal/events": "workspace:*",
+    "@amal/logging": "workspace:*",
+    "@amal/schemas": "workspace:*",
+    "hono": "^4.5.0",
+    "zod": "^3.23.0",
+    "ulid": "^3.0.0",
+    "@amal/auth": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20250408.0",
+    "wrangler": "^3.80.0",
+    "typescript": "^5.5.0"
+  }
+}

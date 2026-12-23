@@ -1,0 +1,52 @@
+name: AMAL Isolated Transaction Load Test
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["AMAL Isolated Load-Test Environment"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amal-isolated-transaction-load-test
+  cancel-in-progress: true
+
+jobs:
+  transaction-load:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Validate isolated target
+        env:
+          BASE_URL: https://amal-backend-loadtest.wissal-algeria.workers.dev
+        run: test "$BASE_URL" = "https://amal-backend-loadtest.wissal-algeria.workers.dev"
+      - name: Install k6
+        run: |
+          sudo gpg -k
+          sudo apt-get update
+          sudo apt-get install -y ca-certificates gnupg
+          curl -fsSL https://dl.k6.io/key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/k6-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
+          sudo apt-get update
+          sudo apt-get install -y k6
+      - name: Run complete customer-artisan transaction lifecycle
+        env:
+          BASE_URL: https://amal-backend-loadtest.wissal-algeria.workers.dev
+        run: |
+          set -euo pipefail
+          k6 run --summary-export=amal-transaction-summary.json tests/load/amal-staging-transaction-load-test.js
+      - name: Upload transaction test summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amal-isolated-transaction-summary-${{ github.run_id }}
+          path: amal-transaction-summary.json
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "source": {
     "repository": "gmailkettaf-hue/Amel",
     "commit": "0dc16eacacf3854f5e76237546b9fa745376a027",
@@ -10,30 +10,19 @@
     "blobCount": 270,
     "treeCount": 85,
     "truncated": false,
-    "trackedBlobBytes": 993882,
-    "sha256ManifestStatus": "NOT_GENERATED",
-    "archiveStatus": "NOT_ARCHIVED"
+    "trackedBlobBytes": 993882
   },
-  "observedExtensions": {
-    "yml": 19,
-    "gitignore": 1,
-    "json": 31,
-    "md": 38,
-    "html": 6,
-    "js": 13,
-    "tsx": 19,
-    "css": 6,
-    "ts": 106,
-    "example": 1,
-    "sql": 19,
-    "toml": 1,
-    "extensionless": 1,
-    "svg": 1,
-    "webmanifest": 1,
-    "mmd": 1,
-    "yaml": 2,
-    "sh": 2,
-    "mjs": 2
+  "archive": {
+    "includedBlobCount": 269,
+    "includedBytes": 986262,
+    "excludedBlobCount": 1,
+    "excluded": [
+      "tests/load/amal-staging-transaction-load-test.js"
+    ],
+    "sourceTreeManifest": "archive/metadata/SOURCE-TREE.json",
+    "sha256Manifest": "archive/metadata/SHA256SUMS.json",
+    "verification": "scripts/verify-archive.mjs",
+    "archiveRoot": "archive/amal-0dc16eacacf3854f5e76237546b9fa745376a027"
   },
   "topLevelAreas": [
     ".github/workflows",
@@ -46,13 +35,14 @@
     "apps/reels",
     "docs",
     "scripts",
-    "shared"
+    "shared",
+    "tests"
   ],
-  "exclusions": [],
   "notes": [
-    "Counts are from the recursive Git tree API for the pinned commit, not a locally verified archive.",
-    "Git tree blob size totals are GitHub-reported sizes; they are not a substitute for SHA-256 integrity records.",
-    "A backup script was found in source; its presence does not mean any backup data is included.",
-    "No obvious .env, private key, database dump, or credential file path was detected by the preliminary filename filter. This is not a complete secret scan."
+    "Every included file was fetched from the pinned source commit and its destination Git blob SHA was compared to the source Git blob SHA before adding it to the archive.",
+    "The archive verifier independently recomputes Git blob SHA-1 and SHA-256 from local bytes and reconciles the archive against the full pinned source tree.",
+    "One file is excluded because it contains a hard-coded load-test credential and defaults to a remote load-test endpoint; see archive/metadata/EXCLUSIONS.json.",
+    "No production database dumps, private keys, or environment secret files were intentionally archived.",
+    "Package installation requires package-registry access or a populated local package cache; source restoration itself does not require the original AMAL repository."
   ]
 }

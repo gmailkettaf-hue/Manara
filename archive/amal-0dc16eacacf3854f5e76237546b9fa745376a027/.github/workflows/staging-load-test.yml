@@ -1,0 +1,42 @@
+name: AMAL Staging Load Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tests/load/amal-staging-load-test.js"
+      - ".github/workflows/staging-load-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amal-staging-load-test
+  cancel-in-progress: false
+
+jobs:
+  load-test:
+    name: Staging load test (500 VUs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run 500-VU staging load test
+        run: k6 run --summary-export=amal-staging-load-summary.json tests/load/amal-staging-load-test.js
+        env:
+          BASE_URL: https://amal-backend-staging.wissal-algeria.workers.dev
+
+      - name: Upload load-test summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amal-staging-load-summary-${{ github.run_id }}
+          path: amal-staging-load-summary.json
+          if-no-files-found: ignore
+          retention-days: 14

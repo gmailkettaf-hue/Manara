@@ -1,0 +1,17 @@
+import { z } from 'zod';
+const id=z.string().regex(/^[0-9A-HJKMNP-TV-Z]{26}$/);
+export const requestCreateSchema=z.object({categoryId:id,itemId:id.nullable().optional(),title:z.string().trim().min(4).max(120),description:z.string().trim().min(10).max(3000),commune:z.string().trim().min(2).max(100),latitude:z.number().min(-90).max(90).optional(),longitude:z.number().min(-180).max(180).optional()}).strict().refine(v=>(v.latitude===undefined)===(v.longitude===undefined));
+export const quoteCreateSchema=z.object({requestId:id,amount:z.number().int().min(0),description:z.string().trim().max(1000).optional(),estimatedDays:z.number().int().min(1).max(365).optional()}).strict();
+export const quoteDecisionSchema=z.object({decision:z.enum(['accepted','rejected'])});
+export const serviceStatusSchema=z.object({status:z.enum(['in_progress','completed','cancelled'])});
+export const reviewCreateSchema=z.object({serviceId:id,rating:z.number().int().min(1).max(5),comment:z.string().trim().max(1000).optional()});
+export const conversationCreateSchema=z.object({requestId:id}).strict();
+export const messageCreateSchema=z.object({body:z.string().trim().min(1).max(4000)});
+export const moderationCreateSchema=z.object({targetType:z.enum(['user','request','offering','review','message']),targetId:id,reason:z.string().trim().min(5).max(500)});
+export const moderationDecisionSchema=z.object({status:z.enum(['reviewing','resolved','dismissed']),reason:z.string().trim().min(3).max(500).optional()}).strict();
+export type RequestCreate=z.infer<typeof requestCreateSchema>;
+export type QuoteCreate=z.infer<typeof quoteCreateSchema>;
+export type ReviewCreate=z.infer<typeof reviewCreateSchema>;
+export type MessageCreate=z.infer<typeof messageCreateSchema>;
+export type ModerationCreate=z.infer<typeof moderationCreateSchema>;
+export type ModerationDecision=z.infer<typeof moderationDecisionSchema>;

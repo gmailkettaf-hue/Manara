@@ -1,0 +1,111 @@
+name: AMAL Production Integration Smoke
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/production-integration-smoke.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_run:
+    workflows:
+      - AMAL Frontend Pages Deploy
+      - AMAL Production Backup Restore Drill
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amal-production-integration-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify deployed frontend pages and backend integration boundaries
+        env:
+          API: https://amal-backend.wissal-algeria.workers.dev
+        run: |
+          set -Eeuo pipefail
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+
+          const api = process.env.API;
+          const origins = [
+            'https://amal-customer.pages.dev',
+            'https://amal-artisan.pages.dev',
+            'https://amal-admin.pages.dev',
+          ];
+
+          async function request(url, init) {
+            const response = await fetch(url, { redirect: 'error', ...init });
+            return response;
+          }
+
+          const health = await request(api + '/health');
+          assert.equal(health.status, 200, 'Backend health must return 200');
+          const healthBody = await health.json();
+          assert.equal(healthBody.ok, true);
+          assert.equal(healthBody.service, 'amal-backend');
+
+          const version = await request(api + '/api/v1');
+          assert.equal(version.status, 200, 'API discovery must return 200');
+          const versionBody = await version.json();
+          assert.equal(versionBody.name, 'AMAL API');
+          assert.equal(versionBody.version, 'v1');
+
+          const protectedPaths = [
+            '/api/v1/accounts/me',
+            '/api/v1/requests/me',
+            '/api/v1/artisans/me',
+            '/api/v1/admin/moderation',
+          ];
+          for (const path of protectedPaths) {
+            const response = await request(api + path);
+            assert.equal(response.status, 401, path + ' must reject anonymous access');
+          }
+
+          for (const origin of origins) {
+            const page = await request(origin + '/');
+            assert.equal(page.status, 200, origin + ' must load');
+            const html = await page.text();
+            assert.match(html, /أمال/, origin + ' must serve the Arabic application shell');
+
+            const preflight = await request(api + '/api/v1/accounts/login', {
+              method: 'OPTIONS',
+              headers: {
+                Origin: origin,
+                'Access-Control-Request-Method': 'POST',
+                'Access-Control-Request-Headers': 'content-type',
+              },
+            });
+            assert.equal(preflight.status, 204, origin + ' CORS preflight must succeed');
+            assert.equal(preflight.headers.get('access-control-allow-origin'), origin);
+            assert.match(preflight.headers.get('access-control-allow-methods') ?? '', /POST/);
+
+            const apiCall = await request(api + '/api/v1/accounts/me', {
+              headers: { Origin: origin },
+            });
+            assert.equal(apiCall.status, 401);
+            assert.equal(apiCall.headers.get('access-control-allow-origin'), origin);
+            assert.equal(apiCall.headers.get('x-content-type-options'), 'nosniff');
+            assert.equal(apiCall.headers.get('x-frame-options'), 'DENY');
+          }
+
+          const denied = await request(api + '/api/v1/accounts/login', {
+            method: 'OPTIONS',
+            headers: {
+              Origin: 'https://not-amal.example',
+              'Access-Control-Request-Method': 'POST',
+            },
+          });
+          assert.equal(denied.status, 403, 'Untrusted CORS origins must be rejected');
+          assert.equal(denied.headers.get('access-control-allow-origin'), null);
+
+          console.log('PASS: frontend pages, API health/version, anonymous auth boundaries, CORS allow/deny, and security headers');
+          NODE

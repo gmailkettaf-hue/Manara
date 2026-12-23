@@ -1,0 +1,114 @@
+name: AMAL Production Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      production_restore_drill_run_id:
+        description: "Successful AMAL Production Backup Restore Drill run ID for this exact commit"
+        required: true
+        type: string
+  workflow_run:
+    workflows: ["AMAL Production Backup Restore Drill"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: amal-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Verify successful production restore drill for this exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORE_RUN_ID: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.id || inputs.production_restore_drill_run_id }}
+          EXPECTED_DEPLOY_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          set -Eeuo pipefail
+          [[ "$RESTORE_RUN_ID" =~ ^[0-9]+$ ]] || { echo "::error::A numeric successful restore-drill run ID is required."; exit 1; }
+          RUN="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RESTORE_RUN_ID")"
+          jq -e --arg sha "$EXPECTED_DEPLOY_SHA" '
+            .name == "AMAL Production Backup Restore Drill" and
+            .conclusion == "success" and
+            .head_sha == $sha and
+            .event == "workflow_run"
+          ' <<< "$RUN" >/dev/null || {
+            echo "::error::Production restore drill must have succeeded for this exact commit after successful staging deployment."
+            exit 1
+          }
+          echo "Verified production restore drill run $RESTORE_RUN_ID for $GITHUB_SHA."
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Export and encrypt production D1 before deployment
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          AMAL_BACKUP_ENCRYPTION_KEY: ${{ secrets.AMAL_BACKUP_ENCRYPTION_KEY }}
+        run: bash scripts/backup-d1-encrypted.sh production amal-production
+
+      - name: Upload encrypted production backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: amal-production-d1-backup-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/amal-d1-backups/*.sql.amal.enc
+            ${{ runner.temp }}/amal-d1-backups/*.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Deploy production after Environment approval
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          AMAL_JWT_SECRET: ${{ secrets.AMAL_PRODUCTION_JWT_SECRET }}
+          RESTORE_RUN_ID: ${{ inputs.production_restore_drill_run_id }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$AMAL_JWT_SECRET" ]; then
+            echo "::error::Production deploy blocked: configure CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, and AMAL_PRODUCTION_JWT_SECRET; a successful production restore drill for this exact commit is also required."
+            exit 1
+          fi
+          pnpm --filter @amal/backend exec wrangler d1 migrations apply amal-production --remote --env production
+          pnpm deploy:prod
+          printf '%s' "$AMAL_JWT_SECRET" | pnpm --filter @amal/backend exec wrangler secret put JWT_SECRET --env production
+          if ! pnpm --filter @amal/backend exec wrangler secret list --env production | grep -q AUTH_PEPPER; then
+            openssl rand -base64 32 | pnpm --filter @amal/backend exec wrangler secret put AUTH_PEPPER --env production
+          fi
+          BASE_URL="https://amal-backend.wissal-algeria.workers.dev"
+          curl --fail --silent --show-error --retry 10 --retry-delay 3 --retry-all-errors "$BASE_URL/health"
+          for path in "/api/v1/reels/feed?limit=5" "/api/v1/advertising/inventory"; do
+            STATUS="$(curl --silent --show-error -o /dev/null -w '%{http_code}' "$BASE_URL$path")"
+            test "$STATUS" = "200"
+            echo "PASS: $path"
+          done
+          for origin in "https://amal-reels.pages.dev" "https://amal-advertising.pages.dev" "https://amal-core.pages.dev"; do
+            STATUS="$(curl --silent --show-error -o /dev/null -D "$RUNNER_TEMP/production-cors-headers.txt" -w '%{http_code}' -X OPTIONS "$BASE_URL/api/v1/reels/feed" -H "Origin: $origin" -H 'Access-Control-Request-Method: GET' -H 'Access-Control-Request-Headers: authorization,content-type')"
+            test "$STATUS" = "204"
+            grep -Fqi "access-control-allow-origin: $origin" "$RUNNER_TEMP/production-cors-headers.txt"
+            echo "PASS CORS: $origin"
+          done

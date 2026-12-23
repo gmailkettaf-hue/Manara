@@ -1,0 +1,68 @@
+name: AMAL Advertising and Admin Pages Deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amal-advertising-admin-production
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+  VITE_API_BASE_URL: https://amal-backend.wissal-algeria.workers.dev
+
+jobs:
+  advertising:
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build Advertising
+        run: pnpm --filter @amal/advertising build
+      - name: Deploy Advertising
+        run: pnpm --filter @amal/backend exec wrangler pages deploy ../../apps/advertising/dist --project-name amal-advertising --branch main
+      - name: Verify Advertising
+        run: |
+          set -Eeuo pipefail
+          url="https://amal-advertising.pages.dev/"
+          curl --fail --silent --show-error --retry 8 --retry-delay 3 --retry-all-errors "$url" -o "$RUNNER_TEMP/advertising.html"
+          grep -q "أمال" "$RUNNER_TEMP/advertising.html"
+
+  admin:
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+          # Admin is independently built and deployed; it does not depend on Advertising.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build Admin
+        run: pnpm --filter @amal/admin build
+      - name: Deploy Admin
+        run: pnpm --filter @amal/backend exec wrangler pages deploy ../../apps/admin/dist --project-name amal-admin --branch main
+      - name: Verify Admin
+        run: |
+          set -Eeuo pipefail
+          url="https://amal-admin.pages.dev/"
+          curl --fail --silent --show-error --retry 8 --retry-delay 3 --retry-all-errors "$url" -o "$RUNNER_TEMP/admin.html"
+          grep -q "أمال" "$RUNNER_TEMP/admin.html"

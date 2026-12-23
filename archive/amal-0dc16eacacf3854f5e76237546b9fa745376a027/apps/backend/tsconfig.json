@@ -1,0 +1,52 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": [
+      "@cloudflare/workers-types",
+      "@cloudflare/vitest-pool-workers"
+    ],
+    "noEmit": false,
+    "composite": true,
+    "baseUrl": ".",
+    "paths": {
+      "@amal/errors": [
+        "../../shared/errors/src/index.ts"
+      ],
+      "@amal/logging": [
+        "../../shared/logging/src/index.ts"
+      ],
+      "@amal/events": [
+        "../../shared/events/src/index.ts"
+      ],
+      "@amal/schemas": [
+        "../../shared/schemas/src/index.ts"
+      ],
+      "@amal/auth": [
+        "../../shared/auth/src/index.ts"
+      ]
+    },
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "dist/types"
+  },
+  "references": [
+    {
+      "path": "../../shared/errors"
+    },
+    {
+      "path": "../../shared/logging"
+    },
+    {
+      "path": "../../shared/auth"
+    },
+    {
+      "path": "../../shared/events"
+    },
+    {
+      "path": "../../shared/schemas"
+    }
+  ],
+  "include": [
+    "src/**/*.ts"
+  ]
+}

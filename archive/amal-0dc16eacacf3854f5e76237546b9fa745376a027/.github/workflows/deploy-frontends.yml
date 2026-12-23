@@ -1,0 +1,78 @@
+name: AMAL Core Pages Deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/core/public/icons/**"
+      - "apps/core/public/manifest.webmanifest"
+      - "apps/core/public/sw.js"
+      - "apps/core/public/_headers"
+      - "apps/core/index.html"
+      - "apps/core/src/**"
+      - ".github/workflows/deploy-frontends.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amal-core-production
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy-core:
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      # Build-time destinations: Core is the default entry; each app also remains directly addressable.
+      VITE_CUSTOMER_APP_URL: https://amal-customer.pages.dev
+      VITE_ARTISAN_APP_URL: https://amal-artisan.pages.dev
+      VITE_REELS_APP_URL: https://amal-reels.pages.dev
+      VITE_ADVERTISING_APP_URL: https://amal-advertising.pages.dev
+      VITE_ADMIN_APP_URL: https://amal-admin.pages.dev
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build the single AMAL Core entry interface
+        run: pnpm --filter @amal/core build
+      - name: Verify independent app destinations
+        run: |
+          set -Eeuo pipefail
+          grep -R -q "https://amal-reels.pages.dev" apps/core/dist/assets
+          grep -R -q "https://amal-customer.pages.dev" apps/core/dist/assets
+          grep -R -q "https://amal-artisan.pages.dev" apps/core/dist/assets
+          grep -R -q "https://amal-advertising.pages.dev" apps/core/dist/assets
+          grep -R -q "https://amal-admin.pages.dev" apps/core/dist/assets
+      - name: Deploy the single Core interface
+        run: pnpm --filter @amal/backend exec wrangler pages deploy ../../apps/core/dist --project-name amal-core --branch main
+      - name: Verify the Core entry interface
+        run: |
+          set -Eeuo pipefail
+          url="https://amal-core.pages.dev/"
+          curl --fail --silent --show-error --retry 8 --retry-delay 3 --retry-all-errors "$url" -o "$RUNNER_TEMP/amal-core.html"
+          grep -q "أمال" "$RUNNER_TEMP/amal-core.html"
+          JS_PATH="$(sed -nE 's/.*src="([^"]+\.js)".*/\1/p' "$RUNNER_TEMP/amal-core.html" | head -n1)"
+          CSS_PATH="$(sed -nE 's/.*href="([^"]+\.css)".*/\1/p' "$RUNNER_TEMP/amal-core.html" | head -n1)"
+          test -n "$JS_PATH"
+          test -n "$CSS_PATH"
+          curl --fail --silent --show-error "https://amal-core.pages.dev$JS_PATH" -o "$RUNNER_TEMP/amal-core.js"
+          curl --fail --silent --show-error "https://amal-core.pages.dev$CSS_PATH" -o "$RUNNER_TEMP/amal-core.css"
+          grep -q "كل ما تبحث عنه" "$RUNNER_TEMP/amal-core.js"
+          test -s "$RUNNER_TEMP/amal-core.css"
+          echo "Verified Core HTML, JavaScript application bundle, and CSS bundle at $url"

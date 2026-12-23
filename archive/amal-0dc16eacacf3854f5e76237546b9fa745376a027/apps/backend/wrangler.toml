@@ -1,0 +1,65 @@
+name = "amal-backend"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+[vars]
+APP_ENV = "dev"
+
+# Local development only. Remote environments use their own real D1 databases below.
+[[d1_databases]]
+binding = "DB"
+database_name = "amal-dev"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["*/5 * * * *", "0 3 * * *"]
+
+[env.staging]
+name = "amal-backend-staging"
+
+[env.staging.vars]
+APP_ENV = "staging"
+CORS_ALLOWED_ORIGINS = "https://amal-customer.pages.dev,https://amal-artisan.pages.dev,https://amal-reels.pages.dev,https://amal-advertising.pages.dev,https://amal-admin.pages.dev,https://amal-core.pages.dev"
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "amal-staging"
+database_id = "b6870cc2-4bb6-407e-a38b-01bd36b8ee3d"
+migrations_dir = "migrations"
+
+[env.staging.triggers]
+crons = ["*/5 * * * *", "0 3 * * *"]
+
+[env.production]
+name = "amal-backend"
+
+[env.production.vars]
+APP_ENV = "production"
+CORS_ALLOWED_ORIGINS = "https://amal-customer.pages.dev,https://amal-artisan.pages.dev,https://amal-reels.pages.dev,https://amal-advertising.pages.dev,https://amal-admin.pages.dev,https://amal-core.pages.dev"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "amal-production"
+database_id = "3393dfa5-40e0-4fed-8e8c-54deeeff8472"
+migrations_dir = "migrations"
+
+[env.production.triggers]
+crons = ["*/5 * * * *", "0 3 * * *"]
+
+# Fully isolated transaction-load-test environment. Never points at staging or production D1.
+[env.loadtest]
+name = "amal-backend-loadtest"
+
+[env.loadtest.vars]
+APP_ENV = "test"
+CORS_ALLOWED_ORIGINS = "https://amal-customer.pages.dev,https://amal-artisan.pages.dev,https://amal-reels.pages.dev,https://amal-advertising.pages.dev,https://amal-admin.pages.dev,https://amal-core.pages.dev"
+
+[[env.loadtest.d1_databases]]
+binding = "DB"
+database_name = "amal-loadtest-2026"
+database_id = "279051cc-e08b-4bc3-8107-156fa5ee103e"
+migrations_dir = "migrations"
+
+[env.loadtest.triggers]
+crons = []

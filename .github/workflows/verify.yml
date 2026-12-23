@@ -1,14 +1,11 @@
 name: Verify Manara
-
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-
 permissions:
   contents: read
-
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -17,7 +14,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Verify manifest and mirrored source documents
+      - name: Verify Manara knowledge base
         run: node scripts/verify-manara.mjs
-      - name: Check bootstrap shell syntax
+      - name: Verify local AMAL archive and generate SHA-256 manifest
+        run: node scripts/verify-archive.mjs --write
+      - name: Check local reconstruction script syntax
         run: bash -n scripts/rebuild-amal.sh

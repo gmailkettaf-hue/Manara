@@ -2,7 +2,7 @@
 
 **Purpose:** preserve the exact source reference, architecture, operating rules, and repeatable build procedure needed for an independent developer to reconstruct and verify AMAL.
 
-Manara is an AI-first reconstruction blueprint and bootstrap repository. It is not a replacement for AMAL's source repository and does not pretend that external infrastructure, production data, credentials, or paid services can be recreated from source code alone.
+Manara is an AI-first reconstruction kit with a pinned local AMAL source archive and an AI-readable engineering knowledge base. It is not a replacement for AMAL's source repository and does not pretend that external infrastructure, production data, credentials, or paid services can be recreated from source code alone.
 
 ## Quick start
 
@@ -35,7 +35,7 @@ Manara is designed to be operated by an AI coding agent. Before doing any work, 
 
 The AI must trace each requirement to authoritative documents, implementation files, and tests. It must label claims VERIFIED / SPECIFIED / INFERRED / UNKNOWN / BLOCKED, and it must never invent missing product behavior.
 
-**Current status:** the AI constitution, project map, protocol, preliminary source inventory, and external-dependency register have been added. The complete source payload and per-file SHA-256 manifest are still outstanding. Manara is therefore not yet an offline/self-contained rebuild system.
+**Current status:** the AI constitution, project map, protocol, preliminary source inventory, and external-dependency register have been added. The pinned source payload is stored locally (269/270 blobs; one credential-bearing load-test script is documented as excluded). Run `node scripts/verify-archive.mjs --write` to verify included files and generate the SHA-256 manifest. Package installation still requires a registry or local cache.
 
 ## What is preserved here
 

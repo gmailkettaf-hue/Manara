@@ -24,6 +24,13 @@ else pass("canonical AMAL repository is pinned");
 
 const required = [
   "README.md",
+  "MANARA_CONSTITUTION.md",
+  "AI/START_HERE.md",
+  "AI/PROJECT-MAP.md",
+  "AI/RECONSTRUCTION-PROTOCOL.md",
+  "scripts/verify-archive.mjs",
+  "archive/metadata/SOURCE-TREE.json",
+  "archive/metadata/EXCLUSIONS.json",
   "docs/ARCHITECTURE.md",
   "docs/KNOWN-GAPS.md",
   "docs/RECONSTRUCTION.md",
@@ -58,6 +65,12 @@ else pass(`mirrored Constitution includes version ${manifest.source.constitution
 if (manifest.reconstruction?.deploymentAllowed !== false)
   fail("reconstruction script must remain local-only; deploymentAllowed must be false");
 else pass("reconstruction manifest prohibits deployment");
+
+if (manifest.source?.archive?.includedBlobCount !== 269) fail("source archive must record 269 included blobs");
+else pass("source archive includes 269 pinned blobs and documents one exclusion");
+
+if (manifest.reconstruction?.sourceMode !== "LOCAL_ARCHIVE_ONLY") fail("reconstruction must use the local archive only");
+else pass("reconstruction is configured for local archive only");
 
 if (manifest.reconstruction?.secretsIncluded !== false)
   fail("secretsIncluded must be false");

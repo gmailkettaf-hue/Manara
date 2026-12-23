@@ -1,0 +1,1 @@
+export {registerNotificationRoutes,consumeOutboxNotifications} from "./notifications.routes";

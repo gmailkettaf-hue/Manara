@@ -1,0 +1,2761 @@
+{
+  "repository": "gmailkettaf-hue/Amel",
+  "commit": "0dc16eacacf3854f5e76237546b9fa745376a027",
+  "tree": [
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6045fe9bd964b983efe0f209bce8cffb6ab7ada3",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/6045fe9bd964b983efe0f209bce8cffb6ab7ada3"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ece8b369f8779fc4c62058f6921984565b9c085a",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/ece8b369f8779fc4c62058f6921984565b9c085a"
+    },
+    {
+      "path": ".github/workflows/bootstrap-lockfile.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a85219839f5f94e8ce2ec1c9a4320582f89c93aa",
+      "size": 519,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/a85219839f5f94e8ce2ec1c9a4320582f89c93aa"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66107cdaf19a8e322f6da2a7b0073fd578b440a3",
+      "size": 2988,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/66107cdaf19a8e322f6da2a7b0073fd578b440a3"
+    },
+    {
+      "path": ".github/workflows/d1-backup.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b20895fa08c91f703f1ddc3ae43c9fd4886de2c5",
+      "size": 2307,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/b20895fa08c91f703f1ddc3ae43c9fd4886de2c5"
+    },
+    {
+      "path": ".github/workflows/deploy-advertising-admin.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87424bca4398e62fb1d10b9e1838005eea306126",
+      "size": 2292,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/87424bca4398e62fb1d10b9e1838005eea306126"
+    },
+    {
+      "path": ".github/workflows/deploy-customer-artisan.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39aa9288af9a7493086ac4d2bd41c41f9243254e",
+      "size": 2190,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/39aa9288af9a7493086ac4d2bd41c41f9243254e"
+    },
+    {
+      "path": ".github/workflows/deploy-frontends.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77d22af6be08094dad03f187977f54ce24c95d91",
+      "size": 3272,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/77d22af6be08094dad03f187977f54ce24c95d91"
+    },
+    {
+      "path": ".github/workflows/deploy-production.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "baae4a5f88d5577309d6a4b2103728cfd0313479",
+      "size": 5338,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/baae4a5f88d5577309d6a4b2103728cfd0313479"
+    },
+    {
+      "path": ".github/workflows/deploy-reels.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9555586174f666eb93af81f109b2eb37d1f4f7e",
+      "size": 1461,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/b9555586174f666eb93af81f109b2eb37d1f4f7e"
+    },
+    {
+      "path": ".github/workflows/deploy-staging.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa3fe028d68fa32a2d18a800dd0c19e7e304b496",
+      "size": 3879,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/aa3fe028d68fa32a2d18a800dd0c19e7e304b496"
+    },
+    {
+      "path": ".github/workflows/loadtest-environment.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed93e4c5d82e9cee89f6cac92319bc931b94eb27",
+      "size": 3111,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/ed93e4c5d82e9cee89f6cac92319bc931b94eb27"
+    },
+    {
+      "path": ".github/workflows/local-transaction-load-test.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f6df7efdc66a80823ab0be67bd74988c16187f9",
+      "size": 4211,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/9f6df7efdc66a80823ab0be67bd74988c16187f9"
+    },
+    {
+      "path": ".github/workflows/production-integration-smoke.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b635ea221019c81e02f4aea8f137e19762bbccd",
+      "size": 4209,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/0b635ea221019c81e02f4aea8f137e19762bbccd"
+    },
+    {
+      "path": ".github/workflows/production-restore-drill.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f94fbe8ee88ff9d65a1b41a1c462ba91c6360b3e",
+      "size": 10583,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/f94fbe8ee88ff9d65a1b41a1c462ba91c6360b3e"
+    },
+    {
+      "path": ".github/workflows/staging-5000-vu-capacity.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4824fd90fba7aba6fcaf966c39ee0c18e31730b6",
+      "size": 1495,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/4824fd90fba7aba6fcaf966c39ee0c18e31730b6"
+    },
+    {
+      "path": ".github/workflows/staging-catalog-load-test.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0d9251fe84a9909b97fd0a93dc1fe47103a25ad",
+      "size": 2030,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/e0d9251fe84a9909b97fd0a93dc1fe47103a25ad"
+    },
+    {
+      "path": ".github/workflows/staging-load-test.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c5bf7c3478f9aaa02a7d94cbe3f7b9d53d449a9",
+      "size": 1069,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/6c5bf7c3478f9aaa02a7d94cbe3f7b9d53d449a9"
+    },
+    {
+      "path": ".github/workflows/staging-reels-cors-smoke.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae9731e39441992d70f21c7a4640b557ba665695",
+      "size": 2152,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/ae9731e39441992d70f21c7a4640b557ba665695"
+    },
+    {
+      "path": ".github/workflows/staging-restore-drill.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f9634c57af34c3cc162d62187e5ffa29d30ef14",
+      "size": 6231,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3f9634c57af34c3cc162d62187e5ffa29d30ef14"
+    },
+    {
+      "path": ".github/workflows/staging-transaction-load-test.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c352b50f73d21051da46b969eb9a7d9688b787a",
+      "size": 1931,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/8c352b50f73d21051da46b969eb9a7d9688b787a"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e9b178564fcf1dfef44a9005c2f9b745b04320d",
+      "size": 81,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/5e9b178564fcf1dfef44a9005c2f9b745b04320d"
+    },
+    {
+      "path": ".prettierrc.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bccee911b6b0dac9051d360fbc5e0a6303eed8fb",
+      "size": 90,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/bccee911b6b0dac9051d360fbc5e0a6303eed8fb"
+    },
+    {
+      "path": "CONSTITUTION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910951778cc2d4bd3c3e036be08ebd503f79c8b0",
+      "size": 49718,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/910951778cc2d4bd3c3e036be08ebd503f79c8b0"
+    },
+    {
+      "path": "apps",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "aab90c3c390d25b2c0ab9f6c28ac7e5df4b3a009",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/aab90c3c390d25b2c0ab9f6c28ac7e5df4b3a009"
+    },
+    {
+      "path": "apps/admin",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "34b29906a3736ae825dc7b5fab87603b849ef1ee",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/34b29906a3736ae825dc7b5fab87603b849ef1ee"
+    },
+    {
+      "path": "apps/admin/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f1be3c9a0b63550566c294d0da1589b6a6a01b1",
+      "size": 372,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/0f1be3c9a0b63550566c294d0da1589b6a6a01b1"
+    },
+    {
+      "path": "apps/admin/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cd5aa232c5ba2362491eb598b7111628fe68cd4",
+      "size": 922,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/0cd5aa232c5ba2362491eb598b7111628fe68cd4"
+    },
+    {
+      "path": "apps/admin/postcss.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2aa7205d4b402a1bdfbe07110c61df920b370066",
+      "size": 81,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/2aa7205d4b402a1bdfbe07110c61df920b370066"
+    },
+    {
+      "path": "apps/admin/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5b0a1b48142657b75f3c9ec424072b9c87102cc2",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/5b0a1b48142657b75f3c9ec424072b9c87102cc2"
+    },
+    {
+      "path": "apps/admin/src/App.test.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b025017d0bd348172605ca351a5c9ddd5a6e9d89",
+      "size": 12291,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/b025017d0bd348172605ca351a5c9ddd5a6e9d89"
+    },
+    {
+      "path": "apps/admin/src/App.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f70359f583e475784f3e20507e21d1672bf50e46",
+      "size": 7616,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/f70359f583e475784f3e20507e21d1672bf50e46"
+    },
+    {
+      "path": "apps/admin/src/main.test.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4fef62fa464cad30c580e12946436d62daaaf8b",
+      "size": 946,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d4fef62fa464cad30c580e12946436d62daaaf8b"
+    },
+    {
+      "path": "apps/admin/src/main.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a1726a6090b2111045798cddffddf319bab170d",
+      "size": 426,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3a1726a6090b2111045798cddffddf319bab170d"
+    },
+    {
+      "path": "apps/admin/src/style.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea2d3e1c72e83ea8b1d326ff6aa6c9d93fff93b6",
+      "size": 4540,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/ea2d3e1c72e83ea8b1d326ff6aa6c9d93fff93b6"
+    },
+    {
+      "path": "apps/admin/tailwind.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a440ac6d5a712201fc307cba12451b6f929c6492",
+      "size": 156,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/a440ac6d5a712201fc307cba12451b6f929c6492"
+    },
+    {
+      "path": "apps/admin/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b582b59ea6d0576c258c87ba09b5374e222dc821",
+      "size": 689,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/b582b59ea6d0576c258c87ba09b5374e222dc821"
+    },
+    {
+      "path": "apps/admin/vite.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a188c783e225b905044b93a1f96801aa93c340a",
+      "size": 265,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/2a188c783e225b905044b93a1f96801aa93c340a"
+    },
+    {
+      "path": "apps/admin/vitest.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f0a543b302362b3084ee0c19744b89979bec880",
+      "size": 510,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3f0a543b302362b3084ee0c19744b89979bec880"
+    },
+    {
+      "path": "apps/advertising",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "448830b435e806c927c9ad09c2fcb153db253e99",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/448830b435e806c927c9ad09c2fcb153db253e99"
+    },
+    {
+      "path": "apps/advertising/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6269c0e4e3d0d5ed45adcb0344250997f71d2ac9",
+      "size": 431,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/6269c0e4e3d0d5ed45adcb0344250997f71d2ac9"
+    },
+    {
+      "path": "apps/advertising/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "567d98f41507f077bb0777f17f0e3616c9a76097",
+      "size": 426,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/567d98f41507f077bb0777f17f0e3616c9a76097"
+    },
+    {
+      "path": "apps/advertising/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "10b5d89f489979fc82a41d12ebac16feaec572d0",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/10b5d89f489979fc82a41d12ebac16feaec572d0"
+    },
+    {
+      "path": "apps/advertising/src/App.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8e63d7225859805928dcf3f82979a43caf31aa9",
+      "size": 7760,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/e8e63d7225859805928dcf3f82979a43caf31aa9"
+    },
+    {
+      "path": "apps/advertising/src/main.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d929618a3505519bd44e765d378a4ecb8c1e7c2e",
+      "size": 219,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d929618a3505519bd44e765d378a4ecb8c1e7c2e"
+    },
+    {
+      "path": "apps/advertising/src/style.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b82e0aca94511f11b8c7e1c11b558a7133a30815",
+      "size": 8205,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/b82e0aca94511f11b8c7e1c11b558a7133a30815"
+    },
+    {
+      "path": "apps/advertising/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "297c7582d6d160b0ec7c4a75d085837d7a1313c9",
+      "size": 516,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/297c7582d6d160b0ec7c4a75d085837d7a1313c9"
+    },
+    {
+      "path": "apps/advertising/vite.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92da5ebe0f4849f48c18c4a4fe893aa58187bd1e",
+      "size": 218,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/92da5ebe0f4849f48c18c4a4fe893aa58187bd1e"
+    },
+    {
+      "path": "apps/artisan",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cfae84a4f6d180b536a875f3d42523e929e89d96",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/cfae84a4f6d180b536a875f3d42523e929e89d96"
+    },
+    {
+      "path": "apps/artisan/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09976c173d15a88c893e9d106cbb35ea47802be1",
+      "size": 370,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/09976c173d15a88c893e9d106cbb35ea47802be1"
+    },
+    {
+      "path": "apps/artisan/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4088db387c5047cab8e8687d0183d0bc969c4794",
+      "size": 924,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/4088db387c5047cab8e8687d0183d0bc969c4794"
+    },
+    {
+      "path": "apps/artisan/postcss.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2aa7205d4b402a1bdfbe07110c61df920b370066",
+      "size": 81,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/2aa7205d4b402a1bdfbe07110c61df920b370066"
+    },
+    {
+      "path": "apps/artisan/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "029f6dd3ca7023df220f058bbc78f3d546e93b55",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/029f6dd3ca7023df220f058bbc78f3d546e93b55"
+    },
+    {
+      "path": "apps/artisan/src/App.test.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecc9093e9d6a182978c2aa07bd29c420defa0dcc",
+      "size": 20477,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/ecc9093e9d6a182978c2aa07bd29c420defa0dcc"
+    },
+    {
+      "path": "apps/artisan/src/App.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e782300cd6493c9cbcace531cc2f7fc71e8814c3",
+      "size": 19914,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/e782300cd6493c9cbcace531cc2f7fc71e8814c3"
+    },
+    {
+      "path": "apps/artisan/src/main.test.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4fef62fa464cad30c580e12946436d62daaaf8b",
+      "size": 946,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d4fef62fa464cad30c580e12946436d62daaaf8b"
+    },
+    {
+      "path": "apps/artisan/src/main.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a1726a6090b2111045798cddffddf319bab170d",
+      "size": 426,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3a1726a6090b2111045798cddffddf319bab170d"
+    },
+    {
+      "path": "apps/artisan/src/style.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d86537bd62fc7c33dd9e20446e119f20de8d55de",
+      "size": 8709,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d86537bd62fc7c33dd9e20446e119f20de8d55de"
+    },
+    {
+      "path": "apps/artisan/tailwind.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a440ac6d5a712201fc307cba12451b6f929c6492",
+      "size": 156,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/a440ac6d5a712201fc307cba12451b6f929c6492"
+    },
+    {
+      "path": "apps/artisan/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b582b59ea6d0576c258c87ba09b5374e222dc821",
+      "size": 689,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/b582b59ea6d0576c258c87ba09b5374e222dc821"
+    },
+    {
+      "path": "apps/artisan/vite.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a188c783e225b905044b93a1f96801aa93c340a",
+      "size": 265,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/2a188c783e225b905044b93a1f96801aa93c340a"
+    },
+    {
+      "path": "apps/artisan/vitest.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f0a543b302362b3084ee0c19744b89979bec880",
+      "size": 510,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3f0a543b302362b3084ee0c19744b89979bec880"
+    },
+    {
+      "path": "apps/backend",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "85aadd3e12ad2175d214c4da6661d53aadedfba1",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/85aadd3e12ad2175d214c4da6661d53aadedfba1"
+    },
+    {
+      "path": "apps/backend/.dev.vars.example",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f526da51b89d3fa9f4351e671bbf0c7af2c871eb",
+      "size": 153,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/f526da51b89d3fa9f4351e671bbf0c7af2c871eb"
+    },
+    {
+      "path": "apps/backend/migrations",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cba40d8335694540a0801bb0c382e3e1b88ab696",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/cba40d8335694540a0801bb0c382e3e1b88ab696"
+    },
+    {
+      "path": "apps/backend/migrations/0001_foundation.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7d909c8935b96020c7dc990ea8a8952f48d09ce",
+      "size": 1541,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/e7d909c8935b96020c7dc990ea8a8952f48d09ce"
+    },
+    {
+      "path": "apps/backend/migrations/0002_idempotency.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "867d7cccdb05a13ede22a6459e14208f3b77c369",
+      "size": 357,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/867d7cccdb05a13ede22a6459e14208f3b77c369"
+    },
+    {
+      "path": "apps/backend/migrations/0003_accounts.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64c87e5b3774810392a9048ce8baee81c4b4b1f3",
+      "size": 2817,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/64c87e5b3774810392a9048ce8baee81c4b4b1f3"
+    },
+    {
+      "path": "apps/backend/migrations/0004_catalog.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55120ca8d9a95f2b1c40ed3cf2d654e803d5666c",
+      "size": 6855,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/55120ca8d9a95f2b1c40ed3cf2d654e803d5666c"
+    },
+    {
+      "path": "apps/backend/migrations/0005_customers.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76088545ee7aeb980bb8cbf22ae21bb89f8ead7a",
+      "size": 1197,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/76088545ee7aeb980bb8cbf22ae21bb89f8ead7a"
+    },
+    {
+      "path": "apps/backend/migrations/0006_artisans.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb4b14f64d57708c15c92bf3fb785b5c44cb126f",
+      "size": 1660,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/eb4b14f64d57708c15c92bf3fb785b5c44cb126f"
+    },
+    {
+      "path": "apps/backend/migrations/0007_requests.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33ed126aa35d45252f68920062e6b4830e48d1a4",
+      "size": 1124,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/33ed126aa35d45252f68920062e6b4830e48d1a4"
+    },
+    {
+      "path": "apps/backend/migrations/0008_quotes.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e3651052bc110653cd4a65a88e6920bf50be522",
+      "size": 697,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/0e3651052bc110653cd4a65a88e6920bf50be522"
+    },
+    {
+      "path": "apps/backend/migrations/0009_services.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0f9e176ae62033c89c277d3bb7a0fc72f45187e",
+      "size": 750,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/e0f9e176ae62033c89c277d3bb7a0fc72f45187e"
+    },
+    {
+      "path": "apps/backend/migrations/0010_reviews.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "964a3258a9c8ab516c8bc1bbd3f338c3de2c18b5",
+      "size": 551,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/964a3258a9c8ab516c8bc1bbd3f338c3de2c18b5"
+    },
+    {
+      "path": "apps/backend/migrations/0011_messaging.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4dfa71b59cb6dcb9c326a871db480013447a76b3",
+      "size": 964,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/4dfa71b59cb6dcb9c326a871db480013447a76b3"
+    },
+    {
+      "path": "apps/backend/migrations/0012_notifications.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d9f8acd158268389af426e053ac23713149e876",
+      "size": 579,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/7d9f8acd158268389af426e053ac23713149e876"
+    },
+    {
+      "path": "apps/backend/migrations/0013_admin.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7cc3d97215a2d0809c25bc3ec811dd7a2cbf91ea",
+      "size": 869,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/7cc3d97215a2d0809c25bc3ec811dd7a2cbf91ea"
+    },
+    {
+      "path": "apps/backend/migrations/0014_artisan_profile_registration_trigger.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9eda66358e00b84c295b723aa6550448fd66fe0c",
+      "size": 951,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/9eda66358e00b84c295b723aa6550448fd66fe0c"
+    },
+    {
+      "path": "apps/backend/migrations/0015_reels.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c16a1395995c8c5a0634e388302e9af63ff0e771",
+      "size": 1640,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/c16a1395995c8c5a0634e388302e9af63ff0e771"
+    },
+    {
+      "path": "apps/backend/migrations/0016_reels_product_slice.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53b831fcdf5417bdd95ee69ebb0b3b93c51c30d0",
+      "size": 2879,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/53b831fcdf5417bdd95ee69ebb0b3b93c51c30d0"
+    },
+    {
+      "path": "apps/backend/migrations/0017_reels_moderation_audit.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "585ea0b1d209898b769eee79ad78fd2dc1daaa8d",
+      "size": 738,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/585ea0b1d209898b769eee79ad78fd2dc1daaa8d"
+    },
+    {
+      "path": "apps/backend/migrations/0018_advertising.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "109dd53381066705dce8452c84eaf8eba13318eb",
+      "size": 2169,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/109dd53381066705dce8452c84eaf8eba13318eb"
+    },
+    {
+      "path": "apps/backend/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b1ce829e5510cce00e6997629e6063e16c6f9ed",
+      "size": 815,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/4b1ce829e5510cce00e6997629e6063e16c6f9ed"
+    },
+    {
+      "path": "apps/backend/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9a088f58db25458aeb11c14f7f8e9d94410b9bdf",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/9a088f58db25458aeb11c14f7f8e9d94410b9bdf"
+    },
+    {
+      "path": "apps/backend/src/cloudflare-test.d.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c4ab21f6bbf401d99d4be54873a5885752e06cf",
+      "size": 220,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/1c4ab21f6bbf401d99d4be54873a5885752e06cf"
+    },
+    {
+      "path": "apps/backend/src/foundation.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0c3dabe90d2b4d02b40356d912ec2fa9f37fb14",
+      "size": 6608,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/c0c3dabe90d2b4d02b40356d912ec2fa9f37fb14"
+    },
+    {
+      "path": "apps/backend/src/http.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b1c89ca7cc855c94c27e0a9e1d1b744e4481fa8",
+      "size": 3437,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/6b1c89ca7cc855c94c27e0a9e1d1b744e4481fa8"
+    },
+    {
+      "path": "apps/backend/src/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34a7778d8aa91e1b91c993b82257d3007ad4c9ef",
+      "size": 2205,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/34a7778d8aa91e1b91c993b82257d3007ad4c9ef"
+    },
+    {
+      "path": "apps/backend/src/maintenance.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc761aaa063cecdcacf2bc80fa0dbc2c28da3076",
+      "size": 2060,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/dc761aaa063cecdcacf2bc80fa0dbc2c28da3076"
+    },
+    {
+      "path": "apps/backend/src/migrations.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "922d147fa131a7d5d697a662dc3970683d579b2d",
+      "size": 2168,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/922d147fa131a7d5d697a662dc3970683d579b2d"
+    },
+    {
+      "path": "apps/backend/src/modules",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "500c96c2e0f93af741c6e6ddd97634919c63ceaa",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/500c96c2e0f93af741c6e6ddd97634919c63ceaa"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c621c646e3d0666608d8d663397e7fed646fb4a0",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/c621c646e3d0666608d8d663397e7fed646fb4a0"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts/__tests__",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "28b2cb708fd11c64720c83e4c677af0722f71d08",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/28b2cb708fd11c64720c83e4c677af0722f71d08"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts/__tests__/accounts.routes.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bf89845f40aad347f467669172b769428c5ed48",
+      "size": 8057,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/9bf89845f40aad347f467669172b769428c5ed48"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts/__tests__/accounts.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7e663e866a8e61eeb836753f143e21803108072",
+      "size": 12451,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d7e663e866a8e61eeb836753f143e21803108072"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts/__tests__/crypto.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bd7640eec3b71a0b2ae1e58609b80809f3dfbdc",
+      "size": 4009,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/8bd7640eec3b71a0b2ae1e58609b80809f3dfbdc"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts/accounts.routes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef72a7417def648b55d8c833008f6e0cfd4c17fa",
+      "size": 4168,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/ef72a7417def648b55d8c833008f6e0cfd4c17fa"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts/auth.guard.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec63b639f503b21f951175040193cf524be7b9fb",
+      "size": 2241,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/ec63b639f503b21f951175040193cf524be7b9fb"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0603950137edadb153b439df888ac1a591330d6",
+      "size": 1870,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/a0603950137edadb153b439df888ac1a591330d6"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts/module.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cf3e5f78ca90ba24f52dd989a284e472beec769",
+      "size": 2205,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3cf3e5f78ca90ba24f52dd989a284e472beec769"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts/repositories",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "73e507c10a493e178df2640ac91f969f0543cde6",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/73e507c10a493e178df2640ac91f969f0543cde6"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts/repositories/accounts.repository.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad3eaaa6dd5181dca91769f5fa9f1edf33e8ed0d",
+      "size": 13437,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/ad3eaaa6dd5181dca91769f5fa9f1edf33e8ed0d"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts/schema.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2ef2c63dc3f16f549fcc4431e750171d1700dcc",
+      "size": 398,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/c2ef2c63dc3f16f549fcc4431e750171d1700dcc"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3aac019b4db28f0fc132dbce5eaaba468d791be0",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/3aac019b4db28f0fc132dbce5eaaba468d791be0"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts/services/accounts.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "640f39d98a76bcb5734d853abdd812e441f2b5ea",
+      "size": 12320,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/640f39d98a76bcb5734d853abdd812e441f2b5ea"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts/services/crypto.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82049a45a413ba37451d7cb7bf2294164a538fd0",
+      "size": 6491,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/82049a45a413ba37451d7cb7bf2294164a538fd0"
+    },
+    {
+      "path": "apps/backend/src/modules/accounts/services/otp.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fce6e5ed46f7e146e2a37f0e2a70900d50ddca2b",
+      "size": 940,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/fce6e5ed46f7e146e2a37f0e2a70900d50ddca2b"
+    },
+    {
+      "path": "apps/backend/src/modules/admin",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4f2a049df3009811f488f2bb8885a64cc26ec6b6",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/4f2a049df3009811f488f2bb8885a64cc26ec6b6"
+    },
+    {
+      "path": "apps/backend/src/modules/admin/admin.routes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f4d75dbdc3c17d6b9ad29aec10c69e44331ab34",
+      "size": 3157,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/1f4d75dbdc3c17d6b9ad29aec10c69e44331ab34"
+    },
+    {
+      "path": "apps/backend/src/modules/admin/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1668567082d43144cf6deb2065ef283977f83efc",
+      "size": 51,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/1668567082d43144cf6deb2065ef283977f83efc"
+    },
+    {
+      "path": "apps/backend/src/modules/admin/module.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63a134ef169692251818f500684b9d5abbe8ba63",
+      "size": 476,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/63a134ef169692251818f500684b9d5abbe8ba63"
+    },
+    {
+      "path": "apps/backend/src/modules/admin/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ab172ea5ad83d77d1778b3d80039b6c0310c522f",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/ab172ea5ad83d77d1778b3d80039b6c0310c522f"
+    },
+    {
+      "path": "apps/backend/src/modules/admin/services/transaction.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9db8c78f4fba5542db711e1ad782c9b8e0474490",
+      "size": 118,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/9db8c78f4fba5542db711e1ad782c9b8e0474490"
+    },
+    {
+      "path": "apps/backend/src/modules/advertising",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0e00d37fbaeab771144729050ee3af1e9beb4e75",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/0e00d37fbaeab771144729050ee3af1e9beb4e75"
+    },
+    {
+      "path": "apps/backend/src/modules/advertising/__tests__",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "abbdc9412a3c85f8539924625034065e36e502ee",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/abbdc9412a3c85f8539924625034065e36e502ee"
+    },
+    {
+      "path": "apps/backend/src/modules/advertising/__tests__/advertising.schemas.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65ce94657fc5865e1111c3b16b9064cb0bd8a9bf",
+      "size": 1633,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/65ce94657fc5865e1111c3b16b9064cb0bd8a9bf"
+    },
+    {
+      "path": "apps/backend/src/modules/advertising/advertising.routes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9a1e6df9f6f78bd0b8ed7ab9f4481622bf59183",
+      "size": 9288,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d9a1e6df9f6f78bd0b8ed7ab9f4481622bf59183"
+    },
+    {
+      "path": "apps/backend/src/modules/advertising/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6366e2c7edac804e36b4dbc2d68f3cc13659d70e",
+      "size": 66,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/6366e2c7edac804e36b4dbc2d68f3cc13659d70e"
+    },
+    {
+      "path": "apps/backend/src/modules/advertising/module.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1eb596bc8a8bb232f45476f530abd65eb19bc3b9",
+      "size": 1629,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/1eb596bc8a8bb232f45476f530abd65eb19bc3b9"
+    },
+    {
+      "path": "apps/backend/src/modules/advertising/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a4207fca55e38138ad9ff69e6346d767762dadfb",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/a4207fca55e38138ad9ff69e6346d767762dadfb"
+    },
+    {
+      "path": "apps/backend/src/modules/advertising/services/advertising.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "519c10fe3b31f06d7127097a384539f7c3a8afa5",
+      "size": 563,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/519c10fe3b31f06d7127097a384539f7c3a8afa5"
+    },
+    {
+      "path": "apps/backend/src/modules/artisans",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6bcfd8fd209fa99d9570b1272f693dbf538008f8",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/6bcfd8fd209fa99d9570b1272f693dbf538008f8"
+    },
+    {
+      "path": "apps/backend/src/modules/artisans/__tests__",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "02e3cbb4b13fa24586513af68a277581650c00cb",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/02e3cbb4b13fa24586513af68a277581650c00cb"
+    },
+    {
+      "path": "apps/backend/src/modules/artisans/__tests__/artisans.routes.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bf84436002de1397c29622d67a34671c8926840",
+      "size": 3126,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/8bf84436002de1397c29622d67a34671c8926840"
+    },
+    {
+      "path": "apps/backend/src/modules/artisans/artisans.routes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d6d1b24967526a6703b72f1d403c6d5e6cba1cd",
+      "size": 3058,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/4d6d1b24967526a6703b72f1d403c6d5e6cba1cd"
+    },
+    {
+      "path": "apps/backend/src/modules/artisans/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd9ef91e4596409d6cfd5ba58b0664f0e26ff17f",
+      "size": 648,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/cd9ef91e4596409d6cfd5ba58b0664f0e26ff17f"
+    },
+    {
+      "path": "apps/backend/src/modules/artisans/module.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e4bc33e06b592ccbe07f1b4c3a51537d14cd269",
+      "size": 735,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/9e4bc33e06b592ccbe07f1b4c3a51537d14cd269"
+    },
+    {
+      "path": "apps/backend/src/modules/artisans/repositories",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2150df930b4446ae0f1eadedfb93ad993087756e",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/2150df930b4446ae0f1eadedfb93ad993087756e"
+    },
+    {
+      "path": "apps/backend/src/modules/artisans/repositories/artisans.repository.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61bfe4ce85a1acb8f66c1ae005edea19d7220d61",
+      "size": 4027,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/61bfe4ce85a1acb8f66c1ae005edea19d7220d61"
+    },
+    {
+      "path": "apps/backend/src/modules/artisans/schema.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bacd5bde69cd978a18e66c8b03681ab818d9169",
+      "size": 204,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/7bacd5bde69cd978a18e66c8b03681ab818d9169"
+    },
+    {
+      "path": "apps/backend/src/modules/artisans/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8a677a150b147012b3035c2a8beb59ddd870a6a9",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/8a677a150b147012b3035c2a8beb59ddd870a6a9"
+    },
+    {
+      "path": "apps/backend/src/modules/artisans/services/artisans.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfb063de897a02a6352f77d9792c705cd13d22fa",
+      "size": 1715,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/bfb063de897a02a6352f77d9792c705cd13d22fa"
+    },
+    {
+      "path": "apps/backend/src/modules/catalog",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1d998973223f1c356ca145329b7a19b1c289aacf",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/1d998973223f1c356ca145329b7a19b1c289aacf"
+    },
+    {
+      "path": "apps/backend/src/modules/catalog/__tests__",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8c52a7593f0668f89eca720dd2b402c2f70314b4",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/8c52a7593f0668f89eca720dd2b402c2f70314b4"
+    },
+    {
+      "path": "apps/backend/src/modules/catalog/__tests__/catalog.routes.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "593304e51edf37c9e74275435e21e0d93e48fbde",
+      "size": 5128,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/593304e51edf37c9e74275435e21e0d93e48fbde"
+    },
+    {
+      "path": "apps/backend/src/modules/catalog/__tests__/catalog.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ce2d1e271c775b515537d752a87004a5e6104a1",
+      "size": 6268,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/0ce2d1e271c775b515537d752a87004a5e6104a1"
+    },
+    {
+      "path": "apps/backend/src/modules/catalog/catalog.routes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38384ab9576a17f85d14392097e973955c8e8b10",
+      "size": 4030,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/38384ab9576a17f85d14392097e973955c8e8b10"
+    },
+    {
+      "path": "apps/backend/src/modules/catalog/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c69974ecee09e0e747c923c4c2bd271bbd36a973",
+      "size": 488,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/c69974ecee09e0e747c923c4c2bd271bbd36a973"
+    },
+    {
+      "path": "apps/backend/src/modules/catalog/module.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6e740b217e70e6ad9c8a04ee37fddd032cc72b3",
+      "size": 1729,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/a6e740b217e70e6ad9c8a04ee37fddd032cc72b3"
+    },
+    {
+      "path": "apps/backend/src/modules/catalog/repositories",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "75fc900865aa0a11bf4078bd752b1495ed6baa2c",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/75fc900865aa0a11bf4078bd752b1495ed6baa2c"
+    },
+    {
+      "path": "apps/backend/src/modules/catalog/repositories/catalog.repository.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0808ac2544f1f5a0dfb008683150a0639db0c1b",
+      "size": 11077,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d0808ac2544f1f5a0dfb008683150a0639db0c1b"
+    },
+    {
+      "path": "apps/backend/src/modules/catalog/schema.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62e313cc8218125ba49978c1d222687966d6a79f",
+      "size": 369,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/62e313cc8218125ba49978c1d222687966d6a79f"
+    },
+    {
+      "path": "apps/backend/src/modules/catalog/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d1019d8edc6570ae87e41d8a453d19b43636ad43",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/d1019d8edc6570ae87e41d8a453d19b43636ad43"
+    },
+    {
+      "path": "apps/backend/src/modules/catalog/services/catalog.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4701546956b0f358931976584d90a7708f0935af",
+      "size": 5533,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/4701546956b0f358931976584d90a7708f0935af"
+    },
+    {
+      "path": "apps/backend/src/modules/customers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "12c8c26ca29b5ca5806c89a83818880cd94a88bc",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/12c8c26ca29b5ca5806c89a83818880cd94a88bc"
+    },
+    {
+      "path": "apps/backend/src/modules/customers/__tests__",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f7ca4cecaf2bdb89c8fab1894af4e4cebd28158d",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/f7ca4cecaf2bdb89c8fab1894af4e4cebd28158d"
+    },
+    {
+      "path": "apps/backend/src/modules/customers/__tests__/customers.routes.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f12561449d734d39213353df9622d1e3e4fcec65",
+      "size": 4261,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/f12561449d734d39213353df9622d1e3e4fcec65"
+    },
+    {
+      "path": "apps/backend/src/modules/customers/customers.routes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53faa1c141ee1abb4aa75c9ba38c4d67eab98be2",
+      "size": 2750,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/53faa1c141ee1abb4aa75c9ba38c4d67eab98be2"
+    },
+    {
+      "path": "apps/backend/src/modules/customers/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfd1bccc957c0823133da54d00df318b08fee844",
+      "size": 478,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/dfd1bccc957c0823133da54d00df318b08fee844"
+    },
+    {
+      "path": "apps/backend/src/modules/customers/module.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be73d89fb8cd326e1fa75547f01ad1dd06f25d5a",
+      "size": 1451,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/be73d89fb8cd326e1fa75547f01ad1dd06f25d5a"
+    },
+    {
+      "path": "apps/backend/src/modules/customers/repositories",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b1aa22acc7c8cab07287fa4ab0efcf182fa2a32e",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/b1aa22acc7c8cab07287fa4ab0efcf182fa2a32e"
+    },
+    {
+      "path": "apps/backend/src/modules/customers/repositories/customers.repository.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4a4658bb2903fcd7769107c5f937cb3730f3fbd",
+      "size": 6206,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/b4a4658bb2903fcd7769107c5f937cb3730f3fbd"
+    },
+    {
+      "path": "apps/backend/src/modules/customers/schema.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90b4b3c4693009d6b5bbbbf82d81fe06a5dd1a91",
+      "size": 231,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/90b4b3c4693009d6b5bbbbf82d81fe06a5dd1a91"
+    },
+    {
+      "path": "apps/backend/src/modules/customers/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "36529cf88264fb7cfa917d5729e87d34101264b4",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/36529cf88264fb7cfa917d5729e87d34101264b4"
+    },
+    {
+      "path": "apps/backend/src/modules/customers/services/customers.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c54117b73854f253ff4f544bcfc53ed66c6e1370",
+      "size": 1893,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/c54117b73854f253ff4f544bcfc53ed66c6e1370"
+    },
+    {
+      "path": "apps/backend/src/modules/messaging",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "265b310c7ba1787e1ed8a716753016c750e28f72",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/265b310c7ba1787e1ed8a716753016c750e28f72"
+    },
+    {
+      "path": "apps/backend/src/modules/messaging/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38466c9eb404e5884a38054c11442235d619ac66",
+      "size": 59,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/38466c9eb404e5884a38054c11442235d619ac66"
+    },
+    {
+      "path": "apps/backend/src/modules/messaging/messaging.routes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c39b7fc730c553f113ffcb7363d4bedad5f0b0e",
+      "size": 4783,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/5c39b7fc730c553f113ffcb7363d4bedad5f0b0e"
+    },
+    {
+      "path": "apps/backend/src/modules/messaging/module.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca122dde19004e9559903dd264aef375e0797b06",
+      "size": 507,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/ca122dde19004e9559903dd264aef375e0797b06"
+    },
+    {
+      "path": "apps/backend/src/modules/messaging/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f8566090648c8105c7f86443ca481b8fcb278ef7",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/f8566090648c8105c7f86443ca481b8fcb278ef7"
+    },
+    {
+      "path": "apps/backend/src/modules/messaging/services/transaction.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49eaaa3db834bfe23f86c8a64e01937ff8df55c7",
+      "size": 121,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/49eaaa3db834bfe23f86c8a64e01937ff8df55c7"
+    },
+    {
+      "path": "apps/backend/src/modules/notifications",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2e175d003ba09071426d887a489dad1b8d75461b",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/2e175d003ba09071426d887a489dad1b8d75461b"
+    },
+    {
+      "path": "apps/backend/src/modules/notifications/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8171922e9336c329b7f346cb93f65d0cd93772b1",
+      "size": 93,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/8171922e9336c329b7f346cb93f65d0cd93772b1"
+    },
+    {
+      "path": "apps/backend/src/modules/notifications/module.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc30ac7bd8b683665056ab0a8ef91af18bb7c100",
+      "size": 1080,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/bc30ac7bd8b683665056ab0a8ef91af18bb7c100"
+    },
+    {
+      "path": "apps/backend/src/modules/notifications/notifications.routes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0f7f11186cccb73e54b220a83a37a3771768440",
+      "size": 2352,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/e0f7f11186cccb73e54b220a83a37a3771768440"
+    },
+    {
+      "path": "apps/backend/src/modules/notifications/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "277c61895e5afbb475e88d85b01bc12cb05a42be",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/277c61895e5afbb475e88d85b01bc12cb05a42be"
+    },
+    {
+      "path": "apps/backend/src/modules/notifications/services/transaction.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e56275d954d70ff4bbf7da20114e5e4c4519b1c",
+      "size": 124,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/1e56275d954d70ff4bbf7da20114e5e4c4519b1c"
+    },
+    {
+      "path": "apps/backend/src/modules/quotes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f4f4af1531eb6c7c2b7e65e9272ae9d977d0665b",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/f4f4af1531eb6c7c2b7e65e9272ae9d977d0665b"
+    },
+    {
+      "path": "apps/backend/src/modules/quotes/__tests__",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e10b7dcd47ebc2e70daf92bd5aa47aee8ae3db76",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/e10b7dcd47ebc2e70daf92bd5aa47aee8ae3db76"
+    },
+    {
+      "path": "apps/backend/src/modules/quotes/__tests__/quotes.routes.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f2d26c668df8185d40cc336c788b73e247b5e37",
+      "size": 5547,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/4f2d26c668df8185d40cc336c788b73e247b5e37"
+    },
+    {
+      "path": "apps/backend/src/modules/quotes/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c78caea885838a973cbb9da160bf4dfe33e386a4",
+      "size": 52,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/c78caea885838a973cbb9da160bf4dfe33e386a4"
+    },
+    {
+      "path": "apps/backend/src/modules/quotes/module.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a20f78419b885df03968238a53f172d2c0dc26c",
+      "size": 350,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/8a20f78419b885df03968238a53f172d2c0dc26c"
+    },
+    {
+      "path": "apps/backend/src/modules/quotes/quotes.routes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bdf58c10763393174f3b89309aad8c91e3ed899",
+      "size": 5304,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/8bdf58c10763393174f3b89309aad8c91e3ed899"
+    },
+    {
+      "path": "apps/backend/src/modules/quotes/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a8db02a8bbad971afa74b103fb68914413456cf4",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/a8db02a8bbad971afa74b103fb68914413456cf4"
+    },
+    {
+      "path": "apps/backend/src/modules/quotes/services/transaction.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c9b144417769b5d22f32b138a4c7d4d9f4304c3",
+      "size": 117,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/4c9b144417769b5d22f32b138a4c7d4d9f4304c3"
+    },
+    {
+      "path": "apps/backend/src/modules/reels",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8ee6396698a9ee44d160d80b79ce0b36dc174fea",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/8ee6396698a9ee44d160d80b79ce0b36dc174fea"
+    },
+    {
+      "path": "apps/backend/src/modules/reels/__tests__",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7de40bc960aa7b7f0fb28b079b8b55e2e9b4175f",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/7de40bc960aa7b7f0fb28b079b8b55e2e9b4175f"
+    },
+    {
+      "path": "apps/backend/src/modules/reels/__tests__/reels-policy.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3893a10e8e07393dc2de568453892b8c4281c9b",
+      "size": 3704,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d3893a10e8e07393dc2de568453892b8c4281c9b"
+    },
+    {
+      "path": "apps/backend/src/modules/reels/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ae4cc1a8b386abad348475084364c1af6024000",
+      "size": 661,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/4ae4cc1a8b386abad348475084364c1af6024000"
+    },
+    {
+      "path": "apps/backend/src/modules/reels/module.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ee119f1e5d7af52b360928784693a9efe5deb4d",
+      "size": 3072,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/1ee119f1e5d7af52b360928784693a9efe5deb4d"
+    },
+    {
+      "path": "apps/backend/src/modules/reels/reels.routes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10ae26a53736482298aa2f04636a8af1ac0602cf",
+      "size": 8163,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/10ae26a53736482298aa2f04636a8af1ac0602cf"
+    },
+    {
+      "path": "apps/backend/src/modules/reels/repositories",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cb867afa78f081facba2e48241bdf88a00e7be57",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/cb867afa78f081facba2e48241bdf88a00e7be57"
+    },
+    {
+      "path": "apps/backend/src/modules/reels/repositories/reels.repository.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cf1edfc4ffb85ef3d54bdf80c20999a6d9fb155",
+      "size": 10651,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/4cf1edfc4ffb85ef3d54bdf80c20999a6d9fb155"
+    },
+    {
+      "path": "apps/backend/src/modules/reels/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "534066b4ea94055c89d36b3ddbe9374b649d74a9",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/534066b4ea94055c89d36b3ddbe9374b649d74a9"
+    },
+    {
+      "path": "apps/backend/src/modules/reels/services/reels-policy.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a01f74063ed104f95d8e753168b38ce91623e676",
+      "size": 2344,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/a01f74063ed104f95d8e753168b38ce91623e676"
+    },
+    {
+      "path": "apps/backend/src/modules/reels/services/reels.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "226adf6fef87a5261b7eefb06c16d3c5e037aad4",
+      "size": 2816,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/226adf6fef87a5261b7eefb06c16d3c5e037aad4"
+    },
+    {
+      "path": "apps/backend/src/modules/requests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9dc19891da0a47e926fbf23248ed901fc57cbdd7",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/9dc19891da0a47e926fbf23248ed901fc57cbdd7"
+    },
+    {
+      "path": "apps/backend/src/modules/requests/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a38d887e40340f83812120bb05103d4b2707f95f",
+      "size": 588,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/a38d887e40340f83812120bb05103d4b2707f95f"
+    },
+    {
+      "path": "apps/backend/src/modules/requests/module.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dad94e08938e0ffe73759818f833624df1c617af",
+      "size": 351,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/dad94e08938e0ffe73759818f833624df1c617af"
+    },
+    {
+      "path": "apps/backend/src/modules/requests/requests.routes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85b9703e9d9f0d71f91887f18483a92e2d551e75",
+      "size": 2192,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/85b9703e9d9f0d71f91887f18483a92e2d551e75"
+    },
+    {
+      "path": "apps/backend/src/modules/requests/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "eef1c3f8dbaa5ef05206ecc97382106f1c40df19",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/eef1c3f8dbaa5ef05206ecc97382106f1c40df19"
+    },
+    {
+      "path": "apps/backend/src/modules/requests/services/transaction.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff99d06b44599a14b219970d5b1d8af2a23b1e5c",
+      "size": 119,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/ff99d06b44599a14b219970d5b1d8af2a23b1e5c"
+    },
+    {
+      "path": "apps/backend/src/modules/reviews",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9eb57c3e740ac4a057efbb637cc52c345efa97e9",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/9eb57c3e740ac4a057efbb637cc52c345efa97e9"
+    },
+    {
+      "path": "apps/backend/src/modules/reviews/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5dfdd70600ef4c067188432dce0658299c6cf59a",
+      "size": 54,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/5dfdd70600ef4c067188432dce0658299c6cf59a"
+    },
+    {
+      "path": "apps/backend/src/modules/reviews/module.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d498f536d7a6514d7324a05c9d8159b468b5b64b",
+      "size": 608,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d498f536d7a6514d7324a05c9d8159b468b5b64b"
+    },
+    {
+      "path": "apps/backend/src/modules/reviews/reviews.routes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b0a859493bcc88323390acef01d7292bcd6fc85",
+      "size": 2407,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3b0a859493bcc88323390acef01d7292bcd6fc85"
+    },
+    {
+      "path": "apps/backend/src/modules/reviews/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a3c2fcdd5693346579712e2054f5b19975ceb43a",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/a3c2fcdd5693346579712e2054f5b19975ceb43a"
+    },
+    {
+      "path": "apps/backend/src/modules/reviews/services/transaction.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40583f915a2c6366b89531e2028085e203aee1d9",
+      "size": 118,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/40583f915a2c6366b89531e2028085e203aee1d9"
+    },
+    {
+      "path": "apps/backend/src/modules/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fa754e549131dddf93a8616db52ab7ea41b4a88a",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/fa754e549131dddf93a8616db52ab7ea41b4a88a"
+    },
+    {
+      "path": "apps/backend/src/modules/services/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5cb5c5f5a895e8b32159c8fa1745b517bc820b8",
+      "size": 1261,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/f5cb5c5f5a895e8b32159c8fa1745b517bc820b8"
+    },
+    {
+      "path": "apps/backend/src/modules/services/module.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "427cf5f55a21b85534dfec5faee94ee96c46f5a1",
+      "size": 333,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/427cf5f55a21b85534dfec5faee94ee96c46f5a1"
+    },
+    {
+      "path": "apps/backend/src/modules/services/services.routes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52ba4379e5415e98a81d8234b0f708a927a5f52b",
+      "size": 2494,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/52ba4379e5415e98a81d8234b0f708a927a5f52b"
+    },
+    {
+      "path": "apps/backend/src/modules/services/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ff1aba3e5afd36269e4e20605b019de44dd03ab9",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/ff1aba3e5afd36269e4e20605b019de44dd03ab9"
+    },
+    {
+      "path": "apps/backend/src/modules/services/services/transaction.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2135a24203d3c8559c9d76621458a2fae4f0a22e",
+      "size": 119,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/2135a24203d3c8559c9d76621458a2fae4f0a22e"
+    },
+    {
+      "path": "apps/backend/src/types.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2bac70147dd8ba4c8ab50fa021add1aca82ba9a",
+      "size": 339,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/c2bac70147dd8ba4c8ab50fa021add1aca82ba9a"
+    },
+    {
+      "path": "apps/backend/src/workflow.routes.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "863d495a37b68d74a76d53fa2141edd83bbb6e57",
+      "size": 12186,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/863d495a37b68d74a76d53fa2141edd83bbb6e57"
+    },
+    {
+      "path": "apps/backend/src/workflow.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d9bb9a19fcf698236a30b83477b67b89bb6d739",
+      "size": 2057,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/6d9bb9a19fcf698236a30b83477b67b89bb6d739"
+    },
+    {
+      "path": "apps/backend/test",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "00dd1d8fbd97a7dd4458193f62245863f5c982c9",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/00dd1d8fbd97a7dd4458193f62245863f5c982c9"
+    },
+    {
+      "path": "apps/backend/test/apply-migrations.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a9aedd87c543399f14601bb30a5319a690319bd",
+      "size": 113,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/9a9aedd87c543399f14601bb30a5319a690319bd"
+    },
+    {
+      "path": "apps/backend/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2834d9a5f94356a88da157bb0c2f13521804953a",
+      "size": 1024,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/2834d9a5f94356a88da157bb0c2f13521804953a"
+    },
+    {
+      "path": "apps/backend/vitest.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "977635ab94de343486ae5cf83478d4db54a05d36",
+      "size": 1224,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/977635ab94de343486ae5cf83478d4db54a05d36"
+    },
+    {
+      "path": "apps/backend/wrangler.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b90762cbf5b157320db9759f4d8f848c5f4b068f",
+      "size": 2007,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/b90762cbf5b157320db9759f4d8f848c5f4b068f"
+    },
+    {
+      "path": "apps/core",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1f31d3d9645e14d581c93c89c0462e9f4c3422c5",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/1f31d3d9645e14d581c93c89c0462e9f4c3422c5"
+    },
+    {
+      "path": "apps/core/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a69251fd0c64371fc20d2ae6bd3425a196a32d6",
+      "size": 1097,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/7a69251fd0c64371fc20d2ae6bd3425a196a32d6"
+    },
+    {
+      "path": "apps/core/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f21c1a302487c1c1ad8e5b1519acfc76ffd623d2",
+      "size": 464,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/f21c1a302487c1c1ad8e5b1519acfc76ffd623d2"
+    },
+    {
+      "path": "apps/core/public",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6631c8d1d89b7cdcf46ee37dcb0fa7018443fae5",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/6631c8d1d89b7cdcf46ee37dcb0fa7018443fae5"
+    },
+    {
+      "path": "apps/core/public/_headers",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a10139753bf5577590f44af78b9fded383c1a09e",
+      "size": 312,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/a10139753bf5577590f44af78b9fded383c1a09e"
+    },
+    {
+      "path": "apps/core/public/icons",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "87c0bf3168e90f3478142a259592cb85b04a64f9",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/87c0bf3168e90f3478142a259592cb85b04a64f9"
+    },
+    {
+      "path": "apps/core/public/icons/amal.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d97c600cbdd9a66ea316a6f43450183c76d5fb06",
+      "size": 1408,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d97c600cbdd9a66ea316a6f43450183c76d5fb06"
+    },
+    {
+      "path": "apps/core/public/manifest.webmanifest",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8bf60c9515eeb9366abec029cdab91c9c268446",
+      "size": 563,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/e8bf60c9515eeb9366abec029cdab91c9c268446"
+    },
+    {
+      "path": "apps/core/public/sw.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8aa4eb0c338f83e73221ee330493d62b5829043d",
+      "size": 1226,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/8aa4eb0c338f83e73221ee330493d62b5829043d"
+    },
+    {
+      "path": "apps/core/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e97aadf68e514875ce059974014e72c9343d8fde",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/e97aadf68e514875ce059974014e72c9343d8fde"
+    },
+    {
+      "path": "apps/core/src/App.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "014b7da4391ed6300877cd18de85437ce5674993",
+      "size": 5489,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/014b7da4391ed6300877cd18de85437ce5674993"
+    },
+    {
+      "path": "apps/core/src/InstallButton.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "091882e350c46ed801e1a1b4b7b47ea7d05f621b",
+      "size": 2257,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/091882e350c46ed801e1a1b4b7b47ea7d05f621b"
+    },
+    {
+      "path": "apps/core/src/config",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6d4a7e799a3100cb6726d2c83e82b3d96279d576",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/6d4a7e799a3100cb6726d2c83e82b3d96279d576"
+    },
+    {
+      "path": "apps/core/src/config/apps.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b3447c0857a752d7a71d8f74fe9d2d2643cfbc9",
+      "size": 2371,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/8b3447c0857a752d7a71d8f74fe9d2d2643cfbc9"
+    },
+    {
+      "path": "apps/core/src/main.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d57dde6da39fbeea74a6e198c58519b71aad2ff7",
+      "size": 1893,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d57dde6da39fbeea74a6e198c58519b71aad2ff7"
+    },
+    {
+      "path": "apps/core/src/style.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb8d5f452c5f6d7a20e52a8a9957ed960ce28c3f",
+      "size": 12986,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/eb8d5f452c5f6d7a20e52a8a9957ed960ce28c3f"
+    },
+    {
+      "path": "apps/core/src/vite-env.d.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11f02fe2a0061d6e6e1f271b21da95423b448b32",
+      "size": 38,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/11f02fe2a0061d6e6e1f271b21da95423b448b32"
+    },
+    {
+      "path": "apps/core/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d4714f99c8ae9669855114c2e02663c6f7bb2fd",
+      "size": 577,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3d4714f99c8ae9669855114c2e02663c6f7bb2fd"
+    },
+    {
+      "path": "apps/core/vite.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0d1b5cd210020a77fcd994f02cbec9e2562161e",
+      "size": 167,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/e0d1b5cd210020a77fcd994f02cbec9e2562161e"
+    },
+    {
+      "path": "apps/customer",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cc1b0f7bf3a232e51265df2b9657ccae782775de",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/cc1b0f7bf3a232e51265df2b9657ccae782775de"
+    },
+    {
+      "path": "apps/customer/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d6485cdb55964a7020094fbbb32ffd22201c654",
+      "size": 370,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/4d6485cdb55964a7020094fbbb32ffd22201c654"
+    },
+    {
+      "path": "apps/customer/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1501279ac3a7c048867eaf5d2e17a377e02809f9",
+      "size": 925,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/1501279ac3a7c048867eaf5d2e17a377e02809f9"
+    },
+    {
+      "path": "apps/customer/postcss.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2aa7205d4b402a1bdfbe07110c61df920b370066",
+      "size": 81,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/2aa7205d4b402a1bdfbe07110c61df920b370066"
+    },
+    {
+      "path": "apps/customer/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "68d9055e5d1c65ae49af92e0ea2b1c383630e3e5",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/68d9055e5d1c65ae49af92e0ea2b1c383630e3e5"
+    },
+    {
+      "path": "apps/customer/src/App.test.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11bfe916f4dffe630337893731e83f539a53ee9d",
+      "size": 25223,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/11bfe916f4dffe630337893731e83f539a53ee9d"
+    },
+    {
+      "path": "apps/customer/src/App.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "065e1f96df4114c43be320b7b293814e56e77044",
+      "size": 22546,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/065e1f96df4114c43be320b7b293814e56e77044"
+    },
+    {
+      "path": "apps/customer/src/main.test.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4fef62fa464cad30c580e12946436d62daaaf8b",
+      "size": 946,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d4fef62fa464cad30c580e12946436d62daaaf8b"
+    },
+    {
+      "path": "apps/customer/src/main.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a1726a6090b2111045798cddffddf319bab170d",
+      "size": 426,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3a1726a6090b2111045798cddffddf319bab170d"
+    },
+    {
+      "path": "apps/customer/src/style.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "879917a997f2c76519ec048bca0b57b161e38651",
+      "size": 10615,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/879917a997f2c76519ec048bca0b57b161e38651"
+    },
+    {
+      "path": "apps/customer/tailwind.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a440ac6d5a712201fc307cba12451b6f929c6492",
+      "size": 156,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/a440ac6d5a712201fc307cba12451b6f929c6492"
+    },
+    {
+      "path": "apps/customer/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b582b59ea6d0576c258c87ba09b5374e222dc821",
+      "size": 689,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/b582b59ea6d0576c258c87ba09b5374e222dc821"
+    },
+    {
+      "path": "apps/customer/vite.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a188c783e225b905044b93a1f96801aa93c340a",
+      "size": 265,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/2a188c783e225b905044b93a1f96801aa93c340a"
+    },
+    {
+      "path": "apps/customer/vitest.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f0a543b302362b3084ee0c19744b89979bec880",
+      "size": 510,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3f0a543b302362b3084ee0c19744b89979bec880"
+    },
+    {
+      "path": "apps/reels",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e7eee778129df7f84370eada40e53a9ad70127c3",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/e7eee778129df7f84370eada40e53a9ad70127c3"
+    },
+    {
+      "path": "apps/reels/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20a67706c6f6c396e9c434a64418b572dc90ccf9",
+      "size": 313,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/20a67706c6f6c396e9c434a64418b572dc90ccf9"
+    },
+    {
+      "path": "apps/reels/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2483f392ea27108ebbf28eb7618e3bba556a3923",
+      "size": 531,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/2483f392ea27108ebbf28eb7618e3bba556a3923"
+    },
+    {
+      "path": "apps/reels/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0852c9cc3e46d202d379f9a2bed793ecca7eeb5c",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/0852c9cc3e46d202d379f9a2bed793ecca7eeb5c"
+    },
+    {
+      "path": "apps/reels/src/App.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "210293a5c5187b42b75d5981ed0f7a6b1079b0c7",
+      "size": 11228,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/210293a5c5187b42b75d5981ed0f7a6b1079b0c7"
+    },
+    {
+      "path": "apps/reels/src/main.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f159f95973870447cddebdbfad7e5f55df757158",
+      "size": 209,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/f159f95973870447cddebdbfad7e5f55df757158"
+    },
+    {
+      "path": "apps/reels/src/style.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a99b7626a05b8febc3e2e1771cf26a8523e4b71",
+      "size": 8013,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3a99b7626a05b8febc3e2e1771cf26a8523e4b71"
+    },
+    {
+      "path": "apps/reels/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdc8f6c2efa2519e96400fa0d015dcd942193d11",
+      "size": 623,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/bdc8f6c2efa2519e96400fa0d015dcd942193d11"
+    },
+    {
+      "path": "apps/reels/vite.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2443a71ebe486e018a7d3c65dd55cb4fbe5c9653",
+      "size": 217,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/2443a71ebe486e018a7d3c65dd55cb4fbe5c9653"
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ade3d8b0eaa5dc9b2225add9ec19e7dff8fae66b",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/ade3d8b0eaa5dc9b2225add9ec19e7dff8fae66b"
+    },
+    {
+      "path": "docs/api-conventions.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "469dc472cbfe9ca0e55ca2779511d2fffe6ea394",
+      "size": 324,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/469dc472cbfe9ca0e55ca2779511d2fffe6ea394"
+    },
+    {
+      "path": "docs/architecture",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "94530edadf632937e843e40a079b7c87b9b94f51",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/94530edadf632937e843e40a079b7c87b9b94f51"
+    },
+    {
+      "path": "docs/architecture/safe-repair-blueprint.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ac1a8bb2d54c604650f96ea8165de15b7702e6e",
+      "size": 19064,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/5ac1a8bb2d54c604650f96ea8165de15b7702e6e"
+    },
+    {
+      "path": "docs/architecture/safe-repair-flow.mmd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fbdf63a0fda5cdacabed1ac28dd10e9fda2512c",
+      "size": 1580,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3fbdf63a0fda5cdacabed1ac28dd10e9fda2512c"
+    },
+    {
+      "path": "docs/core-interface.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1837762fb2d06b56c0e0320a4102ca5296163b07",
+      "size": 5130,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/1837762fb2d06b56c0e0320a4102ca5296163b07"
+    },
+    {
+      "path": "docs/decisions",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6eec014d824e0669132702e68d72c6a5ce8a23a0",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/6eec014d824e0669132702e68d72c6a5ce8a23a0"
+    },
+    {
+      "path": "docs/decisions/ADR-001-password-hashing.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfc029b097226b2f14a907211146cb835c17bec1",
+      "size": 1116,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/dfc029b097226b2f14a907211146cb835c17bec1"
+    },
+    {
+      "path": "docs/decisions/ADR-002-otp-provider.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b899220503d1cac15700e69c50b821a870e73f35",
+      "size": 1032,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/b899220503d1cac15700e69c50b821a870e73f35"
+    },
+    {
+      "path": "docs/decisions/ADR-003-outbox-consumer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "981b41f693a9383ba6f10027d32947dd35aa139a",
+      "size": 954,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/981b41f693a9383ba6f10027d32947dd35aa139a"
+    },
+    {
+      "path": "docs/decisions/ADR-004-artisan-geo.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74ddb91c501fec1af5f3b26bd28e28a51747c5ee",
+      "size": 883,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/74ddb91c501fec1af5f3b26bd28e28a51747c5ee"
+    },
+    {
+      "path": "docs/decisions/ADR-005-media-strategy.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b3a51fba4243ff12f59239357bd70b26c773eca",
+      "size": 710,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/6b3a51fba4243ff12f59239357bd70b26c773eca"
+    },
+    {
+      "path": "docs/decisions/ADR-006-d1-backup.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0977bfde1040efb343798f9e57d3883f7c4becb9",
+      "size": 4156,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/0977bfde1040efb343798f9e57d3883f7c4becb9"
+    },
+    {
+      "path": "docs/decisions/ADR-007-independent-frontend-applications.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1d78a7603b56be66127123c509e13e6383ba2a3",
+      "size": 7883,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d1d78a7603b56be66127123c509e13e6383ba2a3"
+    },
+    {
+      "path": "docs/decisions/ADR-009-pwa-silent-updates.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db9b2ee0b769da6677dfff85a08ff24a8eba2ce8",
+      "size": 4267,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/db9b2ee0b769da6677dfff85a08ff24a8eba2ce8"
+    },
+    {
+      "path": "docs/development.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "725c3e9ebdab97379236dd3262f87859f203a275",
+      "size": 1478,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/725c3e9ebdab97379236dd3262f87859f203a275"
+    },
+    {
+      "path": "docs/frontend-development.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0949750de3bdfe220735f5501c817650b492faa6",
+      "size": 3454,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/0949750de3bdfe220735f5501c817650b492faa6"
+    },
+    {
+      "path": "docs/maintainability-hardening.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c8e8d2769837464d97325d1fb91159b4059e493",
+      "size": 5382,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/9c8e8d2769837464d97325d1fb91159b4059e493"
+    },
+    {
+      "path": "docs/module-template.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3310555a29d056f4221182eb4871dfe350560107",
+      "size": 330,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3310555a29d056f4221182eb4871dfe350560107"
+    },
+    {
+      "path": "docs/operations",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c65c82920f6cc7a9d527f93720ee8ed6877e6bd3",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/c65c82920f6cc7a9d527f93720ee8ed6877e6bd3"
+    },
+    {
+      "path": "docs/operations/AI_WORK_PROTOCOL.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96866d27c0cd64f99ea9ed7b543d1a83e35d5e7d",
+      "size": 5921,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/96866d27c0cd64f99ea9ed7b543d1a83e35d5e7d"
+    },
+    {
+      "path": "docs/operations/DECISION_LOG.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "721b3ba4c51110e4e78112793876e1ac521eebc7",
+      "size": 12303,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/721b3ba4c51110e4e78112793876e1ac521eebc7"
+    },
+    {
+      "path": "docs/operations/PROJECT_STATE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40ab263c97cd011940e32ebea99647232913208c",
+      "size": 11002,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/40ab263c97cd011940e32ebea99647232913208c"
+    },
+    {
+      "path": "docs/operations/SESSION_HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63c88feb141ea3141805e063656dc580c8f6fdf1",
+      "size": 4373,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/63c88feb141ea3141805e063656dc580c8f6fdf1"
+    },
+    {
+      "path": "docs/operations/START_HERE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fd047087025cb89e02b018540dbeb8f8cba416c",
+      "size": 1539,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/9fd047087025cb89e02b018540dbeb8f8cba416c"
+    },
+    {
+      "path": "docs/operations/deployment-and-recovery-runbook.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b19430fb8296e0e7653b3b5f6901ca734dc7a8e5",
+      "size": 5779,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/b19430fb8296e0e7653b3b5f6901ca734dc7a8e5"
+    },
+    {
+      "path": "docs/reels",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ab6b34bb9a34401853338cf73b0ac1d7f5089182",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/ab6b34bb9a34401853338cf73b0ac1d7f5089182"
+    },
+    {
+      "path": "docs/reels/implementation-plan.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5233ad0ba9923baff6a1d1739493771c3c5bde8a",
+      "size": 3776,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/5233ad0ba9923baff6a1d1739493771c3c5bde8a"
+    },
+    {
+      "path": "docs/release-readiness.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b8eb92768cae3269bacb1bb5a6acf6aaebbc5d0",
+      "size": 12415,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/5b8eb92768cae3269bacb1bb5a6acf6aaebbc5d0"
+    },
+    {
+      "path": "docs/runbooks",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "454f07bcf5340255b0262e40adbb8c2d032a08ac",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/454f07bcf5340255b0262e40adbb8c2d032a08ac"
+    },
+    {
+      "path": "docs/runbooks/d1-backup-and-restore.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d9962c978ccd572b3d9f0b9a6b7ab24d9a9cf1f",
+      "size": 4911,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/8d9962c978ccd572b3d9f0b9a6b7ab24d9a9cf1f"
+    },
+    {
+      "path": "eslint.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef4d9d7eceb03d4a3941cd918554b791df20f077",
+      "size": 1027,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/ef4d9d7eceb03d4a3941cd918554b791df20f077"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c528efc6ccef6805d3e12460206f0b282d19fe2b",
+      "size": 1403,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/c528efc6ccef6805d3e12460206f0b282d19fe2b"
+    },
+    {
+      "path": "playwright.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df1d9db55df3fb0aac2ce0cb6bf75f906d43423c",
+      "size": 2254,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/df1d9db55df3fb0aac2ce0cb6bf75f906d43423c"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4e7b54f7644516c8f235bae8751c790d518cfeb",
+      "size": 175898,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/f4e7b54f7644516c8f235bae8751c790d518cfeb"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cfd93fc91f481e539ad5d79ee33a0db054d643b",
+      "size": 37,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/4cfd93fc91f481e539ad5d79ee33a0db054d643b"
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9f682c4cbf9e96b229b0f9eab8a1012789cfbbf7",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/9f682c4cbf9e96b229b0f9eab8a1012789cfbbf7"
+    },
+    {
+      "path": "scripts/amal-bootstrap-v6.1.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d2ae6aca7a7809b9c2b7d02eefdb36ef9d3096fb",
+      "size": 11668,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d2ae6aca7a7809b9c2b7d02eefdb36ef9d3096fb"
+    },
+    {
+      "path": "scripts/backup-d1-encrypted.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d79e74b0ff2e7a672b1fc0cb99486397c0314f8a",
+      "size": 3961,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d79e74b0ff2e7a672b1fc0cb99486397c0314f8a"
+    },
+    {
+      "path": "scripts/d1-backup-crypto.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d44068168c3531bbbec2cbaa2655801fcbb0875",
+      "size": 5815,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/4d44068168c3531bbbec2cbaa2655801fcbb0875"
+    },
+    {
+      "path": "scripts/eslint-rules",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cd5b217bb361cf7484fc4d80dc8043ff780d1e16",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/cd5b217bb361cf7484fc4d80dc8043ff780d1e16"
+    },
+    {
+      "path": "scripts/eslint-rules/index.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9dcba16504ba3e242e8c71d183995a08f27a005",
+      "size": 2067,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/e9dcba16504ba3e242e8c71d183995a08f27a005"
+    },
+    {
+      "path": "scripts/rebuild-catalog-search-fts.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f19c16ead2f9174daab0859b2717cd18e1714f2",
+      "size": 1160,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/2f19c16ead2f9174daab0859b2717cd18e1714f2"
+    },
+    {
+      "path": "scripts/table-ownership.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c31bb26ed820b3f33967fe7f08dbf026483a390",
+      "size": 1176,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/8c31bb26ed820b3f33967fe7f08dbf026483a390"
+    },
+    {
+      "path": "scripts/validate-architecture.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3477b300b80dad2cd1555a6e23e99d7173946b19",
+      "size": 4838,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3477b300b80dad2cd1555a6e23e99d7173946b19"
+    },
+    {
+      "path": "scripts/validate-context.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bbc6fcb777dcc911f68c02228f28ecd9bf8a741",
+      "size": 1694,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/5bbc6fcb777dcc911f68c02228f28ecd9bf8a741"
+    },
+    {
+      "path": "shared",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "23410b790c9457662b632852da2327af060345a0",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/23410b790c9457662b632852da2327af060345a0"
+    },
+    {
+      "path": "shared/auth",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1733bde5986774ebcbce0be8d2c4dd4e97826a99",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/1733bde5986774ebcbce0be8d2c4dd4e97826a99"
+    },
+    {
+      "path": "shared/auth/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0920bb5009bba04e6aaaa0f5edd708dc4874cdf8",
+      "size": 127,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/0920bb5009bba04e6aaaa0f5edd708dc4874cdf8"
+    },
+    {
+      "path": "shared/auth/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f0e934d6803c2d552a34cd0ffcec62fbe49a0bed",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/f0e934d6803c2d552a34cd0ffcec62fbe49a0bed"
+    },
+    {
+      "path": "shared/auth/src/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39e29ce226d4ce60a0efd2b5241dfb5e044d8efd",
+      "size": 706,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/39e29ce226d4ce60a0efd2b5241dfb5e044d8efd"
+    },
+    {
+      "path": "shared/auth/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "228364db5a628188ce3943d9ad2eca08dd8f1df8",
+      "size": 261,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/228364db5a628188ce3943d9ad2eca08dd8f1df8"
+    },
+    {
+      "path": "shared/errors",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7b8e97fbf6013ecfbbab1a4b5011d13becdd3740",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/7b8e97fbf6013ecfbbab1a4b5011d13becdd3740"
+    },
+    {
+      "path": "shared/errors/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3070bf61372ce774e9668cd2b1f07260c983fdd7",
+      "size": 106,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3070bf61372ce774e9668cd2b1f07260c983fdd7"
+    },
+    {
+      "path": "shared/errors/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ef94f49567f14ba456107faecc2f156f45777ca6",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/ef94f49567f14ba456107faecc2f156f45777ca6"
+    },
+    {
+      "path": "shared/errors/src/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2a9261cbce79ac2b069ac9fb086c9d4fcf336d0",
+      "size": 1430,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/b2a9261cbce79ac2b069ac9fb086c9d4fcf336d0"
+    },
+    {
+      "path": "shared/errors/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "228364db5a628188ce3943d9ad2eca08dd8f1df8",
+      "size": 261,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/228364db5a628188ce3943d9ad2eca08dd8f1df8"
+    },
+    {
+      "path": "shared/events",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "25121572bbd772cfa877032d3d3ef5a2a49858f0",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/25121572bbd772cfa877032d3d3ef5a2a49858f0"
+    },
+    {
+      "path": "shared/events/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6fdc423dc4b5b9b870fd321304fd1df1897fe4e",
+      "size": 212,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/c6fdc423dc4b5b9b870fd321304fd1df1897fe4e"
+    },
+    {
+      "path": "shared/events/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fff18df4f5d3c0163bbf115459516f30c9036d5a",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/fff18df4f5d3c0163bbf115459516f30c9036d5a"
+    },
+    {
+      "path": "shared/events/src/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6582e506d747e15e972839b9cec01b531cdfce89",
+      "size": 1533,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/6582e506d747e15e972839b9cec01b531cdfce89"
+    },
+    {
+      "path": "shared/events/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc653e8ab03a3f1324856161e1c3b2c588dbcde7",
+      "size": 317,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/bc653e8ab03a3f1324856161e1c3b2c588dbcde7"
+    },
+    {
+      "path": "shared/logging",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e9741ef8117b326f4f414f02764bc977c89d5b3e",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/e9741ef8117b326f4f414f02764bc977c89d5b3e"
+    },
+    {
+      "path": "shared/logging/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4469ee9e30fc950515e2fe5175843fb5db83678e",
+      "size": 107,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/4469ee9e30fc950515e2fe5175843fb5db83678e"
+    },
+    {
+      "path": "shared/logging/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8ed1ac7cf0effe4c03aa7bc4de10a9471c697146",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/8ed1ac7cf0effe4c03aa7bc4de10a9471c697146"
+    },
+    {
+      "path": "shared/logging/src/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c60742fac877e40232f1d686623132b4ff07d70e",
+      "size": 1442,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/c60742fac877e40232f1d686623132b4ff07d70e"
+    },
+    {
+      "path": "shared/logging/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "228364db5a628188ce3943d9ad2eca08dd8f1df8",
+      "size": 261,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/228364db5a628188ce3943d9ad2eca08dd8f1df8"
+    },
+    {
+      "path": "shared/schemas",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "788af03a81281631fc3d1a99a8b640d5d79057db",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/788af03a81281631fc3d1a99a8b640d5d79057db"
+    },
+    {
+      "path": "shared/schemas/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4adc9083ef86958308e2c8354c12058d6d8b4839",
+      "size": 200,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/4adc9083ef86958308e2c8354c12058d6d8b4839"
+    },
+    {
+      "path": "shared/schemas/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "533efabb7e357b917cc41ea5371f691218825701",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/533efabb7e357b917cc41ea5371f691218825701"
+    },
+    {
+      "path": "shared/schemas/src/accounts.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3c446684bf82df9b6aa7925192f4fc7020f3cd7",
+      "size": 1677,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/f3c446684bf82df9b6aa7925192f4fc7020f3cd7"
+    },
+    {
+      "path": "shared/schemas/src/artisans.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22743049a0edaa90a55a85c9f56c29fd9ab04797",
+      "size": 2031,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/22743049a0edaa90a55a85c9f56c29fd9ab04797"
+    },
+    {
+      "path": "shared/schemas/src/catalog.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecbc6a469ee34f766fd5378225413b5116b7d669",
+      "size": 2099,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/ecbc6a469ee34f766fd5378225413b5116b7d669"
+    },
+    {
+      "path": "shared/schemas/src/customers.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a35acbdeca9bea36526d697591691fbebdea031",
+      "size": 1500,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/6a35acbdeca9bea36526d697591691fbebdea031"
+    },
+    {
+      "path": "shared/schemas/src/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "203323e51cbbfa4b4e89ab802712f06a969f4009",
+      "size": 214,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/203323e51cbbfa4b4e89ab802712f06a969f4009"
+    },
+    {
+      "path": "shared/schemas/src/reels.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b093e47926b897658741494480139e47c2d6d741",
+      "size": 1505,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/b093e47926b897658741494480139e47c2d6d741"
+    },
+    {
+      "path": "shared/schemas/src/roles.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "957309df44c6640473456ce7640f9e837587ed73",
+      "size": 156,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/957309df44c6640473456ce7640f9e837587ed73"
+    },
+    {
+      "path": "shared/schemas/src/workflow.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbafb2bcae70ad8085c77f8293a26558856e3dc0",
+      "size": 1892,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/dbafb2bcae70ad8085c77f8293a26558856e3dc0"
+    },
+    {
+      "path": "shared/schemas/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "228364db5a628188ce3943d9ad2eca08dd8f1df8",
+      "size": 261,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/228364db5a628188ce3943d9ad2eca08dd8f1df8"
+    },
+    {
+      "path": "shared/ui",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "aa0a406c12480549e83e61a3f0a61d4ea3bebf1e",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/aa0a406c12480549e83e61a3f0a61d4ea3bebf1e"
+    },
+    {
+      "path": "shared/ui/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbb2d37d92572aa2d1b2ea9efc0ae9817c73ed45",
+      "size": 172,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/dbb2d37d92572aa2d1b2ea9efc0ae9817c73ed45"
+    },
+    {
+      "path": "shared/ui/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ba759f8a3a906f50234c4eddb22206eac482c567",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/ba759f8a3a906f50234c4eddb22206eac482c567"
+    },
+    {
+      "path": "shared/ui/src/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a3e040e080a7d4409d5d763884a3a1ecfc49f10",
+      "size": 3629,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3a3e040e080a7d4409d5d763884a3a1ecfc49f10"
+    },
+    {
+      "path": "shared/ui/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "228364db5a628188ce3943d9ad2eca08dd8f1df8",
+      "size": 261,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/228364db5a628188ce3943d9ad2eca08dd8f1df8"
+    },
+    {
+      "path": "tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "02b940824d50c5b953b1ad916f47b0012db1af30",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/02b940824d50c5b953b1ad916f47b0012db1af30"
+    },
+    {
+      "path": "tests/e2e",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3a526141db56c056e6c254989c2b9d80c10d5a9c",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/3a526141db56c056e6c254989c2b9d80c10d5a9c"
+    },
+    {
+      "path": "tests/e2e/admin.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "458e9f3e9620834f42d447484d715a9f096a81df",
+      "size": 3410,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/458e9f3e9620834f42d447484d715a9f096a81df"
+    },
+    {
+      "path": "tests/e2e/advertising.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d1cd8125afaa7200757d37b29640fdd1d923772",
+      "size": 1205,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/9d1cd8125afaa7200757d37b29640fdd1d923772"
+    },
+    {
+      "path": "tests/e2e/artisan.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d70bc0ec8417a621857686d91704f25d584cb8f1",
+      "size": 5478,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/d70bc0ec8417a621857686d91704f25d584cb8f1"
+    },
+    {
+      "path": "tests/e2e/core.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8708218178e325229755276bde5716d8ed297797",
+      "size": 1243,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/8708218178e325229755276bde5716d8ed297797"
+    },
+    {
+      "path": "tests/e2e/customer.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "195fba985ead067405358cbc8ab67c60138c4534",
+      "size": 5903,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/195fba985ead067405358cbc8ab67c60138c4534"
+    },
+    {
+      "path": "tests/e2e/reels.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4c5641567a41967612d9ef592cab029f98917e8",
+      "size": 2139,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/a4c5641567a41967612d9ef592cab029f98917e8"
+    },
+    {
+      "path": "tests/e2e/smoke.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3daf511081e2c0132e12052c29256ca0f1a55367",
+      "size": 535,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3daf511081e2c0132e12052c29256ca0f1a55367"
+    },
+    {
+      "path": "tests/load",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b99f35e647fadf5dcdaae4879f4808da48b9e0e4",
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/trees/b99f35e647fadf5dcdaae4879f4808da48b9e0e4"
+    },
+    {
+      "path": "tests/load/amal-staging-5000-vu-capacity.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3286043809da12ac0e45a3831756f10a96d19556",
+      "size": 1596,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/3286043809da12ac0e45a3831756f10a96d19556"
+    },
+    {
+      "path": "tests/load/amal-staging-catalog-load-test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "987c8e4241789e6dd672c789f9c4fe2c3e36f2db",
+      "size": 2921,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/987c8e4241789e6dd672c789f9c4fe2c3e36f2db"
+    },
+    {
+      "path": "tests/load/amal-staging-load-test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d90e1083e0b86227b6c1c88a539259c8420f9cc",
+      "size": 1368,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/9d90e1083e0b86227b6c1c88a539259c8420f9cc"
+    },
+    {
+      "path": "tests/load/amal-staging-transaction-load-test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "936858513e4e84c5cecbb8574c54303d74a45b46",
+      "size": 7620,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/936858513e4e84c5cecbb8574c54303d74a45b46"
+    },
+    {
+      "path": "tsconfig.base.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0434fcd03d37e6346fd8c18d5439324a561f5d44",
+      "size": 314,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/0434fcd03d37e6346fd8c18d5439324a561f5d44"
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33ce7d89e23666eb988a247a58346a547e41d385",
+      "size": 612,
+      "url": "https://api.github.com/repos/gmailkettaf-hue/Amel/git/blobs/33ce7d89e23666eb988a247a58346a547e41d385"
+    }
+  ]
+}

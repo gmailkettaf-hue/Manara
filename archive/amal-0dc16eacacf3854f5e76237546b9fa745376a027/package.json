@@ -1,0 +1,39 @@
+{
+  "name": "amal-platform",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev:backend": "pnpm --filter @amal/backend dev",
+    "dev:core": "pnpm --filter @amal/core dev",
+    "dev:customer": "pnpm --filter @amal/customer dev",
+    "dev:artisan": "pnpm --filter @amal/artisan dev",
+    "dev:admin": "pnpm --filter @amal/admin dev",
+    "test": "pnpm -r --if-present --no-bail test",
+    "test:backend": "pnpm --filter @amal/backend test",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "tsc -b",
+    "validate:arch": "tsx scripts/validate-architecture.ts",
+    "build": "pnpm -r --if-present build",
+    "deploy:staging": "pnpm --filter @amal/backend exec wrangler deploy --env staging",
+    "deploy:prod": "pnpm --filter @amal/backend exec wrangler deploy --env production",
+    "dev:reels": "pnpm --filter @amal/reels dev",
+    "dev:advertising": "pnpm --filter @amal/advertising dev"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.6.4",
+    "@eslint/js": "^9.17.0",
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^2.1.8",
+    "@vitest/coverage-istanbul": "^2.1.8"
+  },
+  "type": "module"
+}

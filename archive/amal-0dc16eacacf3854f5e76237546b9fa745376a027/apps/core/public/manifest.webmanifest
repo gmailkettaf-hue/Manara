@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "أمال",
+  "short_name": "أمال",
+  "description": "منصة أمال — واجهة واحدة للتطبيقات والخدمات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#f3f4ef",
+  "theme_color": "#193d35",
+  "icons": [
+    {
+      "src": "/icons/amal.svg?v=2",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

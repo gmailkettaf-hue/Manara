@@ -1,0 +1,88 @@
+name: AMAL Staging Deploy
+
+on:
+  workflow_run:
+    workflows: ["AMAL Staging Backup Restore Drill"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amal-staging-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout restore-verified commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Export and encrypt staging D1 before deployment
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          AMAL_BACKUP_ENCRYPTION_KEY: ${{ secrets.AMAL_BACKUP_ENCRYPTION_KEY }}
+        run: bash scripts/backup-d1-encrypted.sh staging amal-staging
+
+      - name: Upload encrypted staging backup
+        if: ${{ success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: amal-staging-d1-backup-predeploy-${{ github.event.workflow_run.id }}
+          path: |
+            ${{ runner.temp }}/amal-d1-backups/*.sql.amal.enc
+            ${{ runner.temp }}/amal-d1-backups/*.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Deploy staging and verify health
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          AMAL_JWT_SECRET: ${{ secrets.AMAL_STAGING_JWT_SECRET }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$AMAL_JWT_SECRET" ]; then
+            echo "::error::Staging deploy blocked: Cloudflare API token, account ID, and staging JWT secret are required."
+            exit 1
+          fi
+          pnpm --filter @amal/backend exec wrangler d1 migrations apply amal-staging --remote --env staging
+          pnpm deploy:staging
+          printf '%s' "$AMAL_JWT_SECRET" | pnpm --filter @amal/backend exec wrangler secret put JWT_SECRET --env staging
+          if ! pnpm --filter @amal/backend exec wrangler secret list --env staging | grep -q AUTH_PEPPER; then
+            openssl rand -base64 32 | pnpm --filter @amal/backend exec wrangler secret put AUTH_PEPPER --env staging
+          fi
+          BASE_URL="https://amal-backend-staging.wissal-algeria.workers.dev"
+          curl --fail --silent --show-error --retry 10 --retry-delay 3 --retry-all-errors "$BASE_URL/health" | tee "$RUNNER_TEMP/amal-health.json"
+          node -e 'const fs=require("node:fs");const x=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(x.ok!==true||x.service!=="amal-backend")process.exit(1)' "$RUNNER_TEMP/amal-health.json"
+
+          curl --fail --silent --show-error "$BASE_URL/api/v1" | tee "$RUNNER_TEMP/amal-api-root.json"
+          node -e 'const fs=require("node:fs");const x=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(x.name!=="AMAL API"||x.version!=="v1")process.exit(1)' "$RUNNER_TEMP/amal-api-root.json"
+
+          ME_STATUS="$(curl --silent --show-error -o "$RUNNER_TEMP/amal-me.json" -w '%{http_code}' "$BASE_URL/api/v1/accounts/me")"
+          if [ "$ME_STATUS" != "401" ]; then
+            echo "::error::Protected /accounts/me endpoint must reject anonymous requests with HTTP 401; got $ME_STATUS."
+            cat "$RUNNER_TEMP/amal-me.json"
+            exit 1
+          fi
+          echo "Staging API smoke tests passed: health, API version, and anonymous access denial."

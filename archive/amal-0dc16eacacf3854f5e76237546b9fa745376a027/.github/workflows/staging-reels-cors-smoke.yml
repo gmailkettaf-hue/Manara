@@ -1,0 +1,47 @@
+name: AMAL Staging CORS Smoke
+
+on:
+  workflow_run:
+    workflows: ["AMAL Staging Deploy"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amal-staging-cors-smoke
+  cancel-in-progress: false
+
+jobs:
+  cors:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify every frontend origin and reject untrusted origins
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          API="https://amal-backend-staging.wissal-algeria.workers.dev"
+          for origin in \
+            "https://amal-customer.pages.dev" \
+            "https://amal-artisan.pages.dev" \
+            "https://amal-reels.pages.dev" \
+            "https://amal-advertising.pages.dev" \
+            "https://amal-admin.pages.dev" \
+            "https://amal-core.pages.dev"; do
+            STATUS="$(curl --silent --show-error -o /dev/null -D "$RUNNER_TEMP/cors-headers.txt" -w '%{http_code}' -X OPTIONS "$API/api/v1/reels/feed" -H "Origin: $origin" -H 'Access-Control-Request-Method: GET' -H 'Access-Control-Request-Headers: authorization,content-type')"
+            test "$STATUS" = "204"
+            grep -Fqi "access-control-allow-origin: $origin" "$RUNNER_TEMP/cors-headers.txt"
+            echo "PASS: $origin"
+          done
+          REELS_STATUS="$(curl --silent --show-error -o "$RUNNER_TEMP/reels-feed.json" -w '%{http_code}' "$API/api/v1/reels/feed?limit=5")"
+          test "$REELS_STATUS" = "200"
+          AD_STATUS="$(curl --silent --show-error -o "$RUNNER_TEMP/ad-inventory.json" -w '%{http_code}' "$API/api/v1/advertising/inventory")"
+          test "$AD_STATUS" = "200"
+          echo "PASS: Reels feed and advertising inventory endpoints."
+          DENIED="$(curl --silent --show-error -o "$RUNNER_TEMP/denied-preflight.txt" -w '%{http_code}' -X OPTIONS "$API/api/v1/reels/feed" -H 'Origin: https://not-amal.example' -H 'Access-Control-Request-Method: GET')"
+          test "$DENIED" = "403"
+          echo "PASS: untrusted origins are rejected."

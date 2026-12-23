@@ -1,0 +1,12 @@
+{
+  "name": "@amal/events",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20250408.0"
+  }
+}

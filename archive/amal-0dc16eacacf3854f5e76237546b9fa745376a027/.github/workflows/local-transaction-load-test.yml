@@ -1,0 +1,118 @@
+name: AMAL Local Transaction Lifecycle Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tests/load/amal-staging-transaction-load-test.js"
+      - ".github/workflows/local-transaction-load-test.yml"
+      - "apps/backend/migrations/**"
+      - "apps/backend/src/**"
+      - "apps/backend/wrangler.toml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amal-local-transaction-lifecycle
+  cancel-in-progress: false
+
+jobs:
+  local-transaction-test:
+    name: Isolated local D1 + Worker transaction lifecycle
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install k6
+        run: |
+          sudo gpg -k
+          sudo apt-get update
+          sudo apt-get install -y ca-certificates gnupg
+          curl -fsSL https://dl.k6.io/key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/k6-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
+          sudo apt-get update
+          sudo apt-get install -y k6
+
+      - name: Create ephemeral local secrets
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          JWT_SECRET="$(openssl rand -hex 32)"
+          AUTH_PEPPER="$(openssl rand -hex 32)"
+          echo "::add-mask::$JWT_SECRET"
+          echo "::add-mask::$AUTH_PEPPER"
+          echo "JWT_SECRET=$JWT_SECRET" >> "$GITHUB_ENV"
+          echo "AUTH_PEPPER=$AUTH_PEPPER" >> "$GITHUB_ENV"
+
+      - name: Apply migrations to ephemeral local D1
+        working-directory: apps/backend
+        run: pnpm exec wrangler d1 migrations apply amal-loadtest-2026 --local --env loadtest --persist-to "$RUNNER_TEMP/amal-local-d1"
+
+      - name: Provide ephemeral secrets to local Wrangler runtime
+        working-directory: apps/backend
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          umask 077
+          printf 'JWT_SECRET=%s\nAUTH_PEPPER=%s\n' "$JWT_SECRET" "$AUTH_PEPPER" > .dev.vars.loadtest
+
+      - name: Start local Worker with isolated local D1
+        working-directory: apps/backend
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p "$RUNNER_TEMP/amal-local-d1"
+          nohup pnpm exec wrangler dev --local --env loadtest --var "JWT_SECRET:$JWT_SECRET" --var "AUTH_PEPPER:$AUTH_PEPPER" --ip 127.0.0.1 --port 8787 --persist-to "$RUNNER_TEMP/amal-local-d1" > "$RUNNER_TEMP/amal-local-worker.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/amal-local-worker.pid"
+          for attempt in $(seq 1 45); do
+            if curl --silent --fail http://127.0.0.1:8787/health > "$RUNNER_TEMP/amal-local-health.json"; then
+              cat "$RUNNER_TEMP/amal-local-health.json"
+              exit 0
+            fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/amal-local-worker.log"
+          exit 1
+
+      - name: Run complete customer-artisan transaction lifecycle locally
+        env:
+          BASE_URL: http://127.0.0.1:8787
+          ALLOW_LOCAL_TARGET: "true"
+        run: |
+          set -Eeuo pipefail
+          k6 run --summary-export=amal-local-transaction-summary.json tests/load/amal-staging-transaction-load-test.js
+
+      - name: Upload local transaction test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amal-local-transaction-summary-${{ github.run_id }}
+          path: |
+            amal-local-transaction-summary.json
+            ${{ runner.temp }}/amal-local-worker.log
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Stop local Worker and remove ephemeral secrets
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/amal-local-worker.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/amal-local-worker.pid")" 2>/dev/null || true
+          fi
+          rm -f apps/backend/.dev.vars apps/backend/.dev.vars.loadtest

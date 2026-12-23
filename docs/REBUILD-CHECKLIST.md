@@ -4,6 +4,12 @@ A reconstruction is complete only when all applicable checks below have evidence
 
 ## A. Source integrity
 
+- [ ] Eligible source files are present in the Manara local archive.
+- [ ] The local archive reconciles against `archive/metadata/SOURCE-TREE.json`.
+- [ ] `node scripts/verify-archive.mjs --write` verifies every file and generates SHA-256 records.
+- [ ] Every excluded file has a documented reason and a safe replacement plan.
+- [ ] Reconstruction does not clone or contact the original AMAL repository.
+
 - [ ] The Manara manifest parses and its pinned SHA is a full commit SHA.
 - [ ] The checked-out AMAL `HEAD` exactly matches the manifest SHA.
 - [ ] The Constitution version and all mirrored ADRs match that source commit.

@@ -1,0 +1,64 @@
+name: AMAL Staging Catalog D1 Load Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tests/load/amal-staging-catalog-load-test.js"
+      - ".github/workflows/staging-catalog-load-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amal-staging-catalog-d1-load
+  cancel-in-progress: false
+
+jobs:
+  catalog-load:
+    name: Staging catalog load (100 VUs, read-only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE_URL: https://amal-backend-staging.wissal-algeria.workers.dev
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Verify staging target before load
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$BASE_URL" = "https://amal-backend-staging.wissal-algeria.workers.dev"
+          curl --fail --silent --show-error "$BASE_URL/health"
+          echo
+          curl --fail --silent --show-error "$BASE_URL/api/v1/catalog/categories" | node -e '
+            let s = "";
+            process.stdin.on("data", d => s += d);
+            process.stdin.on("end", () => {
+              const data = JSON.parse(s);
+              if (!Array.isArray(data.categories) || data.categories.length === 0) process.exit(1);
+              console.log("Catalog preflight passed:", data.categories.length, "categories");
+            });
+          '
+
+      - name: Run read-only catalog/D1 load test (100 VUs)
+        uses: grafana/run-k6-action@v1
+        with:
+          path: tests/load/amal-staging-catalog-load-test.js
+          flags: --summary-export=amal-staging-catalog-load-summary.json
+        env:
+          BASE_URL: ${{ env.BASE_URL }}
+
+      - name: Upload load-test summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amal-staging-catalog-load-summary-${{ github.run_id }}
+          path: amal-staging-catalog-load-summary.json
+          if-no-files-found: warn
+          retention-days: 14

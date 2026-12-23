@@ -1,0 +1,36 @@
+flowchart TD
+  A["Freeze baseline: exact commit + live inventory"] --> B{"Environment / UUID / Worker match?"}
+  B -- "No" --> STOP["STOP: no writes or deployment"]
+  B -- "Yes" --> C["CI: lint, types, architecture, unit + E2E"]
+  C --> D{"All CI gates pass?"}
+  D -- "No" --> STOP
+  D -- "Yes" --> E["Encrypted pre-deploy backup"]
+  E --> F["Restore into disposable D1"]
+  F --> G{"Integrity + FKs + migrations + counts + FTS5 pass?"}
+  G -- "No" --> STOP
+  G -- "Yes" --> H["Staging additive migration"]
+  H --> I["Staging Worker + frontend deploy (same SHA)"]
+  I --> J["Auth/role/API/E2E/CSP/CORS + realistic load + soak"]
+  J --> K{"Staging acceptance pass?"}
+  K -- "No" --> R["Disable flag / rollback staging"]
+  K -- "Yes" --> L["Protected production approval + same-SHA restore proof"]
+  L --> M["Fresh encrypted production backup"]
+  M --> N["Compatible additive migration + Worker deploy"]
+  N --> O["Reversible frontend route/flag cutover"]
+  O --> P["Production smoke + SLO monitoring"]
+  P --> Q{"Healthy?"}
+  Q -- "No" --> X["Disable feature / revert UI + Worker; keep expanded schema"]
+  Q -- "Yes" --> DONE["Close change with audit + rollback evidence"]
+
+  subgraph BOUNDED["Independent, feature-flagged workstreams"]
+    W1["Backend ownership + auth matrix"]
+    W2["D1 expand/backfill/contract"]
+    W3["Cron / outbox / retention"]
+    W4["OTP provider gate"]
+    W5["Unified customer + artisan app"]
+    W6["Media / Reels pipeline"]
+    W7["Ads domain"]
+    W8["Jobs domain"]
+    W9["Observability + alerts"]
+  end
+  H -. "only after design/tests" .-> BOUNDED
