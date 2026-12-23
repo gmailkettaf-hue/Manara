@@ -20,8 +20,8 @@ jobs:
         run: node scripts/verify-archive.mjs --write
       - name: Check local reconstruction script syntax
         run: bash -n scripts/rebuild-amal.sh
-      - name: Clean-room restore from Manara without AMAL repository access
-        run: MANARA_SKIP_INSTALL=1 MANARA_RUN_CHECKS=0 bash scripts/rebuild-amal.sh "$RUNNER_TEMP/amal-restored"
+      - name: Clean-room local rebuild and verification without AMAL repository access
+        run: MANARA_RUN_CHECKS=1 bash scripts/rebuild-amal.sh "$RUNNER_TEMP/amal-restored"
       - name: Confirm restored source payload
         run: test -f "$RUNNER_TEMP/amal-restored/CONSTITUTION.md" && test -f "$RUNNER_TEMP/amal-restored/apps/backend/src/index.ts" && test -f "$RUNNER_TEMP/amal-restored/pnpm-lock.yaml"
       - name: Preserve generated SHA-256 manifest
