@@ -12,7 +12,27 @@
     "commit": "0dc16eacacf3854f5e76237546b9fa745376a027",
     "constitution": "CONSTITUTION.md",
     "constitutionVersion": "6.15",
-    "snapshotDate": "2026-12-23"
+    "snapshotDate": "2026-12-23",
+    "mirroredDocuments": [
+      "source/CONSTITUTION.md",
+      "source/docs/operations/START_HERE.md",
+      "source/docs/operations/PROJECT_STATE.md",
+      "source/docs/operations/AI_WORK_PROTOCOL.md",
+      "source/docs/operations/DECISION_LOG.md",
+      "source/docs/operations/SESSION_HANDOFF.md",
+      "source/docs/development.md",
+      "source/docs/frontend-development.md",
+      "source/docs/decisions/ADR-001-password-hashing.md",
+      "source/docs/decisions/ADR-002-otp-provider.md",
+      "source/docs/decisions/ADR-003-outbox-consumer.md",
+      "source/docs/decisions/ADR-004-artisan-geo.md",
+      "source/docs/decisions/ADR-005-media-strategy.md",
+      "source/docs/decisions/ADR-006-d1-backup.md",
+      "source/docs/decisions/ADR-007-independent-frontend-applications.md",
+      "source/docs/decisions/ADR-009-pwa-silent-updates.md",
+      "source/docs/operations/deployment-and-recovery-runbook.md",
+      "source/docs/runbooks/d1-backup-and-restore.md"
+    ]
   },
   "toolchain": {
     "node": "22",
