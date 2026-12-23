@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "gmailkettaf-hue/Amel",
+    "commit": "0dc16eacacf3854f5e76237546b9fa745376a027",
+    "branchAtCapture": "main"
+  },
+  "gitTree": {
+    "entryCount": 355,
+    "blobCount": 270,
+    "treeCount": 85,
+    "truncated": false,
+    "trackedBlobBytes": 993882,
+    "sha256ManifestStatus": "NOT_GENERATED",
+    "archiveStatus": "NOT_ARCHIVED"
+  },
+  "observedExtensions": {
+    "yml": 19,
+    "gitignore": 1,
+    "json": 31,
+    "md": 38,
+    "html": 6,
+    "js": 13,
+    "tsx": 19,
+    "css": 6,
+    "ts": 106,
+    "example": 1,
+    "sql": 19,
+    "toml": 1,
+    "extensionless": 1,
+    "svg": 1,
+    "webmanifest": 1,
+    "mmd": 1,
+    "yaml": 2,
+    "sh": 2,
+    "mjs": 2
+  },
+  "topLevelAreas": [
+    ".github/workflows",
+    "apps/admin",
+    "apps/advertising",
+    "apps/artisan",
+    "apps/backend",
+    "apps/core",
+    "apps/customer",
+    "apps/reels",
+    "docs",
+    "scripts",
+    "shared"
+  ],
+  "exclusions": [],
+  "notes": [
+    "Counts are from the recursive Git tree API for the pinned commit, not a locally verified archive.",
+    "Git tree blob size totals are GitHub-reported sizes; they are not a substitute for SHA-256 integrity records.",
+    "A backup script was found in source; its presence does not mean any backup data is included.",
+    "No obvious .env, private key, database dump, or credential file path was detected by the preliminary filename filter. This is not a complete secret scan."
+  ]
+}
