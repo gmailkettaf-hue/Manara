@@ -32,13 +32,21 @@ if [[ "$SKIP_INSTALL" == "1" ]]; then
 else
   info "Activating pinned pnpm 9.15.0"
   corepack prepare pnpm@9.15.0 --activate
-  [[ "$(corepack pnpm --version)" == "9.15.0" ]] || fail "Expected pnpm 9.15.0."
+  PNPM_SHIM_DIR="$(mktemp -d)"
+  trap 'rm -rf "$PNPM_SHIM_DIR"' EXIT
+  cat > "$PNPM_SHIM_DIR/pnpm" <<'PNPM_SHIM'
+#!/usr/bin/env bash
+exec corepack pnpm "$@"
+PNPM_SHIM
+  chmod +x "$PNPM_SHIM_DIR/pnpm"
+  export PATH="$PNPM_SHIM_DIR:$PATH"
+  [[ "$(pnpm --version)" == "9.15.0" ]] || fail "Expected pnpm 9.15.0 on PATH."
   info "Installing frozen dependencies"
-  (cd "$TARGET" && corepack pnpm install --frozen-lockfile)
+  (cd "$TARGET" && pnpm install --frozen-lockfile)
 fi
 if [[ "$RUN_CHECKS" == "1" ]]; then
   info "Running local checks only; no deployment"
-  (cd "$TARGET" && corepack pnpm typecheck && corepack pnpm lint && corepack pnpm validate:arch && corepack pnpm test && corepack pnpm build)
+  (cd "$TARGET" && pnpm typecheck && pnpm lint && pnpm validate:arch && pnpm test && pnpm build)
 else
   info "MANARA_RUN_CHECKS=0; checks skipped by explicit setting."
 fi
