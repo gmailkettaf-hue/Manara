@@ -6,6 +6,13 @@ Manara is a reconstruction blueprint and bootstrap repository. It is not a repla
 
 ## Quick start
 
+Verify the Manara package itself before using it:
+
+```bash
+node scripts/verify-manara.mjs
+bash -n scripts/rebuild-amal.sh
+```
+
 Requirements: Git, Bash (Linux/macOS/WSL), Node.js 22, and Corepack.
 
 ```bash
@@ -24,6 +31,9 @@ By default, the script checks out the exact AMAL commit pinned in `amal-rebuild.
 - `docs/RECONSTRUCTION.md`: end-to-end reproduction procedure and environment boundaries.
 - `docs/ARCHITECTURE.md`: product and technical architecture map.
 - `docs/KNOWN-GAPS.md`: explicit incomplete areas; no planned feature is represented as implemented.
+- `source/`: verbatim copies of the Constitution, state ledger, AI protocol, decision log, ADRs, and operating runbooks from the pinned snapshot.
+- `docs/REBUILD-CHECKLIST.md`: acceptance criteria separating source reconstruction, operational readiness, and production release.
+- `scripts/verify-manara.mjs`: verifies the manifest, pinned source identity, required reference documents, and local-only safety flags.
 
 ## Source of truth
 
