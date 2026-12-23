@@ -32,7 +32,12 @@
       "source/docs/decisions/ADR-009-pwa-silent-updates.md",
       "source/docs/operations/deployment-and-recovery-runbook.md",
       "source/docs/runbooks/d1-backup-and-restore.md"
-    ]
+    ],
+    "archive": {
+      "status": "NOT_ARCHIVED",
+      "payloadDirectory": "archive/amal-0dc16eacacf3854f5e76237546b9fa745376a027",
+      "sha256Manifest": "archive/amal-0dc16eacacf3854f5e76237546b9fa745376a027/SHA256SUMS.json"
+    }
   },
   "toolchain": {
     "node": "22",
@@ -117,5 +122,14 @@
     "docs/decisions/ADR-009-pwa-silent-updates.md",
     "docs/operations/deployment-and-recovery-runbook.md",
     "docs/runbooks/d1-backup-and-restore.md"
-  ]
+  ],
+  "aiReconstruction": {
+    "agentEntry": "AI/START_HERE.md",
+    "constitution": "MANARA_CONSTITUTION.md",
+    "projectMap": "AI/PROJECT-MAP.md",
+    "protocol": "AI/RECONSTRUCTION-PROTOCOL.md",
+    "sourceInventory": "SOURCE-INVENTORY.json",
+    "externalDependencies": "KNOWN-EXTERNAL-DEPENDENCIES.md",
+    "currentStatus": "NOT_SELF_CONTAINED_SOURCE_ARCHIVE_PENDING"
+  }
 }

@@ -2,7 +2,7 @@
 
 **Purpose:** preserve the exact source reference, architecture, operating rules, and repeatable build procedure needed for an independent developer to reconstruct and verify AMAL.
 
-Manara is a reconstruction blueprint and bootstrap repository. It is not a replacement for AMAL's source repository and does not pretend that external infrastructure, production data, credentials, or paid services can be recreated from source code alone.
+Manara is an AI-first reconstruction blueprint and bootstrap repository. It is not a replacement for AMAL's source repository and does not pretend that external infrastructure, production data, credentials, or paid services can be recreated from source code alone.
 
 ## Quick start
 
@@ -24,6 +24,19 @@ chmod +x scripts/rebuild-amal.sh
 
 By default, the script checks out the exact AMAL commit pinned in `amal-rebuild.json` into `./amal-source`, installs the frozen dependencies, and runs the documented local verification suite. It never deploys, provisions paid resources, writes to production, or requests secrets.
 
+## AI-first reconstruction
+
+Manara is designed to be operated by an AI coding agent. Before doing any work, the agent must read:
+
+1. `MANARA_CONSTITUTION.md`
+2. `AI/START_HERE.md`
+3. `AI/PROJECT-MAP.md`
+4. `AI/RECONSTRUCTION-PROTOCOL.md`
+
+The AI must trace each requirement to authoritative documents, implementation files, and tests. It must label claims VERIFIED / SPECIFIED / INFERRED / UNKNOWN / BLOCKED, and it must never invent missing product behavior.
+
+**Current status:** the AI constitution, project map, protocol, preliminary source inventory, and external-dependency register have been added. The complete source payload and per-file SHA-256 manifest are still outstanding. Manara is therefore not yet an offline/self-contained rebuild system.
+
 ## What is preserved here
 
 - `amal-rebuild.json`: immutable source repository + commit pin and verified project inventory.
@@ -34,6 +47,10 @@ By default, the script checks out the exact AMAL commit pinned in `amal-rebuild.
 - `source/`: verbatim copies of the Constitution, state ledger, AI protocol, decision log, ADRs, and operating runbooks from the pinned snapshot.
 - `docs/REBUILD-CHECKLIST.md`: acceptance criteria separating source reconstruction, operational readiness, and production release.
 - `scripts/verify-manara.mjs`: verifies the manifest, pinned source identity, required reference documents, and local-only safety flags.
+- `MANARA_CONSTITUTION.md` and `AI/`: AI operating constitution, project map, and reconstruction protocol.
+- `SOURCE-INVENTORY.json`: preliminary pinned-tree inventory; not yet an archive hash manifest.
+- `KNOWN-EXTERNAL-DEPENDENCIES.md`: services and credentials that source code cannot reproduce.
+- `REBUILD-REPORT.md`: evidence-based status and remaining gates.
 
 ## Source of truth
 
