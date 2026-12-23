@@ -1,13 +1,14 @@
 {
   "sourceCommit": "0dc16eacacf3854f5e76237546b9fa745376a027",
-  "excluded": [
+  "excluded": [],
+  "sanitizedReplacements": [
     {
       "path": "tests/load/amal-staging-transaction-load-test.js",
       "sourceGitBlobSha": "936858513e4e84c5cecbb8574c54303d74a45b46",
-      "size": 7620,
-      "reason": "Contains a hard-coded load-test credential and defaults to a remote load-test endpoint. Excluded rather than copying a credential-like value into the recovery archive.",
-      "status": "EXCLUDED_PENDING_SAFE_REPLACEMENT",
-      "safeReplacement": "Require TEST_PASSWORD from environment and explicit BASE_URL plus isolated-target opt-in."
+      "replacementGitBlobSha": "93ef7c8731e249ebee2fce292427017e709319f8",
+      "size": 7878,
+      "status": "SANITIZED",
+      "reason": "Removed the hard-coded load-test password; requires TEST_PASSWORD from the environment, requires an explicit BASE_URL, and requires explicit local or remote isolated-target opt-in."
     }
   ]
 }

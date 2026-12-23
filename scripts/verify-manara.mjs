@@ -66,8 +66,8 @@ if (manifest.reconstruction?.deploymentAllowed !== false)
   fail("reconstruction script must remain local-only; deploymentAllowed must be false");
 else pass("reconstruction manifest prohibits deployment");
 
-if (manifest.source?.archive?.includedBlobCount !== 269) fail("source archive must record 269 included blobs");
-else pass("source archive includes 269 pinned blobs and documents one exclusion");
+if (manifest.source?.archive?.includedBlobCount !== 270) fail("source archive must record 269 included blobs");
+else pass("source archive includes all 270 source paths with one sanitized load-test script");
 
 if (manifest.reconstruction?.sourceMode !== "LOCAL_ARCHIVE_ONLY") fail("reconstruction must use the local archive only");
 else pass("reconstruction is configured for local archive only");

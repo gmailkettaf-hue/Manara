@@ -13,12 +13,13 @@
     "trackedBlobBytes": 993882
   },
   "archive": {
-    "includedBlobCount": 269,
-    "includedBytes": 986262,
-    "excludedBlobCount": 1,
-    "excluded": [
+    "includedBlobCount": 270,
+    "includedBytes": 994140,
+    "sanitizedBlobCount": 1,
+    "sanitized": [
       "tests/load/amal-staging-transaction-load-test.js"
     ],
+    "excludedBlobCount": 0,
     "sourceTreeManifest": "archive/metadata/SOURCE-TREE.json",
     "sha256Manifest": "archive/metadata/SHA256SUMS.json",
     "verification": "scripts/verify-archive.mjs",
@@ -39,9 +40,10 @@
     "tests"
   ],
   "notes": [
-    "Every included file was fetched from the pinned source commit and its destination Git blob SHA was compared to the source Git blob SHA before adding it to the archive.",
-    "The archive verifier independently recomputes Git blob SHA-1 and SHA-256 from local bytes and reconciles the archive against the full pinned source tree.",
-    "One file is excluded because it contains a hard-coded load-test credential and defaults to a remote load-test endpoint; see archive/metadata/EXCLUSIONS.json.",
+    "All 270 source paths from the pinned Git tree are present in the archive.",
+    "269 files are byte-identical to their pinned source Git blobs; one load-test script is sanitized to remove a hard-coded test password and require explicit target and password configuration.",
+    "The archive verifier validates exact source Git blob identities for unchanged files and the documented replacement Git blob identity for the sanitized file; it also computes SHA-256 for every archived file.",
+    "Full source tree index is preserved in archive/metadata/SOURCE-TREE.json.",
     "No production database dumps, private keys, or environment secret files were intentionally archived.",
     "Package installation requires package-registry access or a populated local package cache; source restoration itself does not require the original AMAL repository."
   ]

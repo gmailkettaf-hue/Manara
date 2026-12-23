@@ -34,13 +34,15 @@
       "source/docs/runbooks/d1-backup-and-restore.md"
     ],
     "archive": {
-      "status": "ARCHIVED_WITH_ONE_DOCUMENTED_EXCLUSION",
+      "status": "COMPLETE_WITH_ONE_SANITIZED_TEST_SCRIPT",
       "payloadDirectory": "archive/amal-0dc16eacacf3854f5e76237546b9fa745376a027",
       "sourceTree": "archive/metadata/SOURCE-TREE.json",
       "exclusions": "archive/metadata/EXCLUSIONS.json",
       "sha256Manifest": "archive/metadata/SHA256SUMS.json",
-      "includedBlobCount": 269,
-      "sourceBlobCount": 270
+      "includedBlobCount": 270,
+      "sourceBlobCount": 270,
+      "sanitizedBlobCount": 1,
+      "excludedBlobCount": 0
     }
   },
   "toolchain": {
@@ -135,6 +137,6 @@
     "protocol": "AI/RECONSTRUCTION-PROTOCOL.md",
     "sourceInventory": "SOURCE-INVENTORY.json",
     "externalDependencies": "KNOWN-EXTERNAL-DEPENDENCIES.md",
-    "currentStatus": "LOCAL_ARCHIVE_PRESENT_ONE_LOADTEST_FILE_EXCLUDED"
+    "currentStatus": "LOCAL_ARCHIVE_COMPLETE_WITH_SANITIZED_LOADTEST"
   }
 }
